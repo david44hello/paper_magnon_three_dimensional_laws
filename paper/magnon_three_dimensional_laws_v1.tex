@@ -1,0 +1,1288 @@
+
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage{graphicx,array,placeins,mathrsfs}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\allowdisplaybreaks
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.8}
+\hypersetup{
+  pdftitle={Full-Face Contacts Keep Uniform Spin Seebeck Slabs Below Half the Material Limit; Hemispherical Shells Lift That Ceiling},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}[section]
+\numberwithin{equation}{section}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\title[Five three-dimensional laws for magnons]{Full-Face Contacts Keep Uniform Spin Seebeck Slabs Below Half the Material Limit; Hemispherical Shells~Lift~That~Ceiling}
+\author{Dave Goel}
+\subjclass[2020]{Primary 82D40; Secondary 35P15, 47A55, 74F15}
+\keywords{magnonics, spin Seebeck effect, spin waves, nonreciprocity, Dzyaloshinskii--Moriya interaction, altermagnets, antiferromagnets, parallel pumping, Suhl instability, magnon polarons, surface acoustic waves, variational bounds}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\mvec}{\mathbf{m}}
+\newcommand{\uvec}{\mathbf{u}}
+\newcommand{\vvec}{\mathbf{v}}
+\newcommand{\wvec}{\mathbf{w}}
+\newcommand{\fvec}{\mathbf{f}}
+\newcommand{\xvec}{\mathbf{x}}
+\newcommand{\rvec}{\mathbf{r}}
+\newcommand{\kvec}{\mathbf{k}}
+\newcommand{\qvec}{\mathbf{q}}
+\newcommand{\nvec}{\mathbf{n}}
+\newcommand{\jvec}{\mathbf{j}}
+\newcommand{\pvec}{\mathbf{p}}
+\newcommand{\Mvec}{\mathbf{M}}
+\newcommand{\Lmat}{\mathbf{L}}
+\newcommand{\Pmat}{\mathbf{P}}
+\newcommand{\xhat}{\hat{\mathbf{x}}}
+\newcommand{\yhat}{\hat{\mathbf{y}}}
+\newcommand{\zhat}{\hat{\mathbf{z}}}
+\newcommand{\Hcal}{\mathcal{H}}
+\newcommand{\Gcal}{\mathcal{G}}
+\newcommand{\Ncal}{\mathcal{N}}
+\newcommand{\Kcal}{\mathcal{K}}
+\newcommand{\Lcal}{\mathcal{L}}
+\newcommand{\Ccal}{\mathcal{C}}
+\newcommand{\Ecal}{\mathcal{E}}
+\newcommand{\Pgrad}{\mathcal{P}_{\nabla_k}}
+\newcommand{\Bi}{\mathrm{Bi}_m}
+\newcommand{\dd}{\,\mathrm{d}}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\sech}{sech}
+\DeclareMathOperator{\esssup}{ess\,sup}
+\DeclareMathOperator{\essinf}{ess\,inf}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\dist}{dist}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25738091}{December 29, 2026, 04:30 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/PBHQF.TCMLH}{mathpreprints.org/PBHQF.TCMLH}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+Magnons, the quanta of spin waves, carry signals and heat through magnetic insulators without moving charge. Exact limits on what magnon devices can do are known mostly for flat films, uniform modes, or weak perturbations. We prove five limits for three-dimensional bodies with spatially varying material parameters, within linearized spin dynamics and linear-response transport. \emph{Spin Seebeck conversion:} in the magnon diffusion model of Cornelissen, Bauer, Duine, and coworkers, reduced to conserved heat, scalar spin relaxation, and no thermospin coupling at the interface, the effective figure of merit is at most the largest local one times a geometric factor $\Xi<1$. Every homogeneous flat slab whose single detector covers one entire face has $\Xi<1/2$, whereas large hemispherical shells of optimized inner radius bring $\Xi$ arbitrarily close to $1$ as the interfacial Biot number grows. For published room-temperature parameters of yttrium iron garnet (YIG) and platinum, $\Xi$ is $0.90$ for the best hemispherical contact on YIG much thicker than the magnon diffusion length and below $0.4973$ for every such slab. \emph{Nonreciprocity:} take a waveguide of any bounded Lipschitz cross-section with exchange, dipolar, and Dzyaloshinskii--Moriya interactions, whose energy averaged over the wavevectors $k$ and $-k$ is strictly positive. It is energetically stable at both wavevectors if and only if an explicit operator norm $\eta_{\mathrm{NR}}(k)$ is less than $1$, and then the relative frequency difference between $k$ and $-k$ is at most $\eta_{\mathrm{NR}}(k)$ in every band. \emph{Antiferromagnets and altermagnets:} in compensated two-sublattice magnets, strong exchange suppresses the relative frequency shifts caused by stray fields, the unsplit bands obey a global ceiling on the group velocity when the magnetization stiffness is bounded and independent of the wavevector, and the bound on the splitting of two decoupled chiral bands with equal unsplit frequencies does not grow, for a fixed band index, when only the exchange between the sublattices increases. \emph{Parallel pumping:} without the rotating-wave approximation, a pump field $h_p(\mathbf{x})\cos(\omega_p t)$ can sustain a period-doubled response only if $\|h_p\|_\infty>\alpha_{\min}\omega_p/\gamma_0$, where $\alpha_{\min}$ is the smallest damping and $\gamma_0=\mu_0\gamma_e$ the gyromagnetic ratio times the vacuum permeability, and this constant is sharp. \emph{Magnetoelastic waves:} one norm $\eta_{\mathrm{me}}$ decides static stability, which holds if and only if $\eta_{\mathrm{me}}<1$, and it limits the spread of the branches at a magnon--phonon crossing of frequency $\omega_0$ to $2\eta_{\mathrm{me}}\omega_0$. For prescribed surface acoustic waves that excite a forward resonance, the ratio of forward to backward attenuation diverges as the inverse square of the damping if and only if the nonzero backward drive is orthogonal to all backward resonant modes. The proof of a further pumping bound at high frequency is computer-assisted: two constants are certified in exact rational arithmetic. Numerical solutions in all five settings agree with the bounds within discretization error.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/PBHQF.TCMLH}{mathpreprints.org/PBHQF.TCMLH} and \href{https://github.com/david44hello/paper_magnon_three_dimensional_laws/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-29, 04:30 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25738091}{doi:10.5281/zenodo.25738091} (latest \href{https://doi.org/10.5281/zenodo.25738090}{25738090}) \textperiodcentered{} \href{https://github.com/david44hello/paper_magnon_three_dimensional_laws/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_magnon_three_dimensional_laws/tree/main/lean}}
+\setcounter{footnote}{2}
+
+\section{Introduction}\label{sec:intro}
+
+Magnons are the quanta of collective spin excitations in ferro-, ferri-, antiferro-, and altermagnets. They transmit information without ohmic heating, they make nonreciprocal microwave and acoustic isolators possible, and they convert temperature gradients into spin currents~\cite{damoneshbach1961,xiao2010,cornelissen2015,bracher2017,lebrun2018,smejkal2023}. Experiments have moved fast: Brillouin light scattering from chiral spin waves~\cite{di2015,nembach2015,tacchi2017}, magnon transport over long distances in yttrium iron garnet (YIG) and hematite~\cite{kehlberger2015,cornelissen2015,guo2016,lebrun2018}, spectroscopy of chiral magnons in altermagnets~\cite{liu2024}, condensation of parametrically pumped magnons~\cite{demokritov2006,bracher2017}, and strongly nonreciprocal attenuation of surface acoustic waves (SAWs)~\cite{weiler2011,kikkawa2016,sasaki2017,kuss2020,shah2020,xu2020}. The exact design rules behind these devices, however, mostly come from flat slabs, uniform modes, or first-order perturbation theory.
+
+This paper asks how far shape and inhomogeneity can push a magnon device. For five standard questions we prove limits that hold for three-dimensional bodies or waveguides of general shape, with material parameters that may vary in space. Table~\ref{tab:overview} sets what was known beside what is proved here, and Figure~\ref{fig:thm2} shows the result that surprised us most: a hemispherical contact can pass a ceiling on the factor $\Xi$ that no homogeneous slab with a detector on an entire face can reach.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig2_spin_seebeck_3d.pdf}
+\caption{Shape and the spin Seebeck effect (Theorem~\ref{thm:sse}). (a)~The geometric factor $\Xi$, which multiplies the best local figure of merit of the material, against the magnonic Biot number $\Bi$ of the contact. Homogeneous flat slabs whose detector covers one entire face stay below the dashed ceiling $\frac{1}{2}\Bi/(1+\Bi)$ (proved). Hemispherical shells pass it (proved; the red curve is their best value, a reference family and not an upper bound for all shapes). The computed disk contact and lateral detector also pass it from $\Bi=5$ on. (b)~The computed figure of merit $Z_s^{\mathrm{eff}}T_0$ of the coupled problem at $z_mT_0=0.25$ against the proved ceiling $z_mT_0\,\Xi$. The points are finite-volume solutions on a $40^3$ grid for five of the seven geometries of Section~\ref{sec:num_sse}, each at five Biot numbers.}
+\label{fig:thm2}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{What was known, and what this paper proves. The exact hypotheses stand in the theorems.}
+\label{tab:overview}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.42\textwidth}@{}}
+\toprule
+Question & Known before & Proved here \\
+\midrule
+Nonreciprocal spin waves &
+Surface waves of uniform slabs~\cite{damoneshbach1961}; shifts from interfacial Dzyaloshinskii--Moriya interaction (DMI) and from dipolar fields in planar films~\cite{moon2013,di2015,nembach2015,gladii2016,henry2016,tacchi2017}; exchange-amplified shifts computed for planar multilayers~\cite{negrete2026} &
+For every bounded Lipschitz cross-section, if the energy averaged over $k$ and $-k$ is strictly positive: both directions are stable if and only if $\eta_{\mathrm{NR}}(k)<1$, and then the relative asymmetry between $k$ and $-k$ is at most $\eta_{\mathrm{NR}}(k)$ in every band (Theorem~\ref{thm:nonreciprocity}) \\ \addlinespace
+Spin Seebeck conversion &
+Coupled diffusion of magnons and heat~\cite{cornelissen2016}; thickness scaling of planar YIG/Pt~\cite{kehlberger2015,guo2016}; generator efficiency in one-dimensional models~\cite{cahaya2014} &
+$Z_s^{\mathrm{eff}}T_0\le z_{\max}\,\Xi$ with $\Xi<1$ for general bodies; $\Xi<\frac12$ for every homogeneous slab with its detector on one entire face; $\Xi\to1$ for large hemispherical shells of optimized radius as $\Bi\to\infty$ (Theorem~\ref{thm:sse}) \\ \addlinespace
+Antiferromagnets and altermagnets &
+Exchange-enhanced resonance~\cite{kittel1951,hutchings1972,kampfrath2011}; Krein structure of bosonic Bogoliubov--de Gennes operators~\cite{lein2019}; chiral magnon splitting without net magnetization~\cite{smejkal2023,liu2024} &
+Stray fields change each unsplit frequency by a factor of at most $\sqrt{1+\omega_{M,\max}/\omega_{E,\min}}$; a global ceiling on the group velocity of the unsplit bands when the magnetization block is bounded and independent of $\kvec$; a ceiling on the splitting of decoupled chiral bands that is not enhanced by exchange (Theorem~\ref{thm:afm}) \\ \addlinespace
+Parallel pumping &
+Thresholds of uniform modes in the rotating-wave approximation (RWA)~\cite{suhl1957,schlomann1960}; reduced-modal thresholds for confined bodies~\cite{daquino2026} &
+Without the RWA, a period-doubled response to a harmonic pump needs $\|h_p\|_\infty>\alpha_{\min}\omega_p/\gamma_0$, with sharp constant; a second bound for high frequencies and uniform pumps (Theorem~\ref{thm:suhl}) \\ \addlinespace
+Magnetoelastic waves &
+Uniform-mode anticrossing~\cite{kittel1958,kamra2014}, seen in the spin Seebeck effect~\cite{kikkawa2016} and used in SAW isolators~\cite{sasaki2017,kuss2020,shah2020,xu2020} &
+Static stability if and only if $\eta_{\mathrm{me}}<1$; spread of the branches at a crossing at most $2\eta_{\mathrm{me}}\omega_0$, without a gap to other bands; an exact condition for strong SAW isolation at small damping (Theorem~\ref{thm:polaron}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Spin Seebeck conversion} In a magnetic insulator heat is conserved, but magnon spin is not: it relaxes over the diffusion length $\lambda_m$. The usual thermoelectric inequalities therefore miss a loss that depends on the shape of the body. Theorem~\ref{thm:sse} measures this loss with one number $\Xi(\Omega,\Gamma_{\mathrm{HM}})\in(0,1)$, which is computed from a scalar screened diffusion problem on the body $\Omega$ with heavy-metal contact $\Gamma_{\mathrm{HM}}$, and proves
+\[
+Z_s^{\mathrm{eff}}T_0\;\le\; z_{\max}\,\Xi(\Omega,\Gamma_{\mathrm{HM}}),\qquad
+\Xi_{\mathrm{1D}}<\frac{1}{2}\,\frac{\Bi}{1+\Bi}<\frac12,\qquad
+\max_{R>0}\Xi_{\mathrm{3D}}(R;\Bi)\longrightarrow 1\quad(\Bi\to\infty).
+\]
+Here $Z_s^{\mathrm{eff}}T_0$ is the figure of merit of the whole converter, $z_{\max}$ is the largest local figure of merit of the material, $\Xi_{\mathrm{1D}}$ belongs to a homogeneous slab of any thickness whose detector covers one entire face, and $\Xi_{\mathrm{3D}}(R;\Bi)$ belongs to a hemispherical contact of radius $R$ on a body much larger than $\lambda_m$. In a slab, relaxation in the bulk and the resistance of the contact together take more than half of the available factor. Around a small hemispherical contact with good spin transfer the spin current spreads in all directions, and these losses become a small part of the total. With the room-temperature parameters fitted for YIG/Pt in~\cite{cornelissen2016}, $\Bi=180.48$, and the best hemispherical contact on YIG much thicker than $\lambda_m = 9.4\,\mu\mathrm{m}$ has $\Xi=0.9001$, against less than $0.4973$ for every such slab. This is a comparison of ceilings for homogeneous bodies. It is not a statement about optimized efficiencies over all material profiles, and layered slabs can exceed $\frac12$ (Remark~\ref{rem:layered}).
+
+\paragraph{Nonreciprocal spin waves} Negrete, K\'akay, and Ot\'alora~\cite{negrete2026} found that exchange contrast between layers can amplify the frequency difference $|\omega(k)-\omega(-k)|$ far beyond the direct dipolar scale. Theorem~\ref{thm:nonreciprocity} is consistent with this: it limits the difference relative to the sum of the two frequencies, in every band and for every bounded Lipschitz cross-section, provided that the energy averaged over $k$ and $-k$ is strictly positive. A limit on the absolute difference by the magnetization frequency $\omega_M$ does not follow from the norm bounds that we use, because an explicit $3\times3$ matrix example that satisfies them reaches $4.057\,\omega_M$.
+
+\paragraph{Antiferromagnets and altermagnets} In a compensated two-sublattice magnet the exchange frequency $\omega_E$ enhances the resonance. Theorem~\ref{thm:afm} shows that the same exchange suppresses the influence of stray fields to relative order $\omega_M/\omega_E$. It bounds the group velocity of all sorted unsplit bands, also at band crossings, when the magnetization block of the operator is bounded and independent of the wavevector. The altermagnetic splitting behaves differently: when the two chiral sectors decouple and have equal unsplit frequencies, the factor $\sqrt{2\omega_E}$ cancels from the bound on their splitting, for a fixed band index, when only the exchange between the sublattices increases.
+
+\paragraph{Parallel pumping} The classical thresholds~\cite{suhl1957,schlomann1960} keep only the resonant harmonics. Theorem~\ref{thm:suhl} keeps all of them. For a harmonic pump of any spatial profile and any inhomogeneous damping, a nontrivial period-doubled response requires
+\[
+\|h_p\|_{L^\infty}>\frac{\alpha_{\min}\,\omega_p}{\gamma_0},
+\]
+and the constant $1$ in front of the right-hand side is the best possible: it is approached, but never attained. This is the plateau that the RWA predicts at low frequency. A second bound, for uniform pumps, grows faster with the pump frequency. If the static operator is circularly symmetric, the damping is constant, and the pump is uniform with zero time mean, no pump amplitude at all produces an instability.
+
+\paragraph{Magnetoelastic waves} One dimensionless norm $\eta_{\mathrm{me}}$ of the magnetoelastic coupling controls two effects in Theorem~\ref{thm:polaron}: the static state is stable if and only if $\eta_{\mathrm{me}}<1$, and the branches that meet at a magnon--phonon crossing of frequency $\omega_0$ spread by at most $2\eta_{\mathrm{me}}\omega_0$, whether or not other bands are near. The theorem also says when a magnetic film can act as a strong acoustic isolator. For a prescribed SAW that excites a magnon resonance in the forward direction, the ratio of forward to backward attenuation grows like the inverse square of the damping if and only if the nonzero backward drive is orthogonal to every backward resonant mode.
+
+\paragraph{Methods} Three tools carry the proofs. The first is a minimax principle for definite Krein pencils with a relative form perturbation (Lemma~\ref{lem:master}). It builds on classical perturbation theory of definite pencils and of operators in indefinite metrics~\cite{li1994,nakic2020,lein2019}; what is new are the five physical laws and their proofs. It gives Theorems~\ref{thm:nonreciprocity}, \ref{thm:afm}, and~\ref{thm:polaron}. The second is a reciprocity principle for an adjoint screened diffusion problem (Theorem~\ref{thm:sse}). The third, for Theorem~\ref{thm:suhl}, sums the energy balance over the positive harmonics only, so that all inner pump terms cancel.
+
+One part of the proof is computer-assisted. The two constants $C_{\mathrm{ell}}$ and $C_{\mathrm{alp}}$ in the second bound of Theorem~\ref{thm:suhl} are enclosed by $LDL^\top$ factorizations of $16\times16$ matrices in exact rational arithmetic; Step~5 in Appendix~\ref{app:thm4} specifies the matrices and the checks in full. The two small matrix counterexamples in Theorems~\ref{thm:nonreciprocity} and~\ref{thm:afm} are evaluated by direct diagonalization. No other part of the proofs uses a computer.
+
+\paragraph{Scope} All five theorems concern linearized or Floquet dynamics around stable static equilibria, or linear-response transport. They say nothing about domain-wall motion, solitons, switching, or saturation beyond the instability threshold. Theorem~\ref{thm:sse} uses a reduced model that leaves out the heat exchange between magnons and phonons. The numerical solutions in Section~\ref{sec:numerics} illustrate the bounds and test how tight they are; no proof uses them.
+
+Section~\ref{sec:setup} fixes the conventions and proves the common lemma. Sections~\ref{sec:thm1} to~\ref{sec:thm5} state the five theorems, Section~\ref{sec:numerics} compares them with numerical solutions and published parameters, and Section~\ref{sec:discussion} collects open questions. The proofs of the theorems stand in Appendix~\ref{app:proofs}.
+
+\section{Conventions, Function Spaces, and Master Operator Lemma}
+\label{sec:setup}
+
+\subsection{SI Units, Domains, and Nonlocal Magnetostatic Projection}
+
+Throughout this paper we use SI units: $\mu_0 = 4\pi\times 10^{-7}\;\mathrm{T\cdot m\cdot A^{-1}}$ is the vacuum permeability, $\gamma_e > 0$ is the electron gyromagnetic ratio ($\approx 1.76086\times 10^{11}\;\mathrm{rad\cdot s^{-1}\cdot T^{-1}}$), and $\gamma_0 := \mu_0\gamma_e > 0$. For a magnetic medium with measurable saturation magnetization $M_s \in L^\infty$ ($0 < M_{s,\min} \le M_s \le M_{s,\max} < \infty$), we define the spin angular-momentum density $c_g(\xvec) := M_s(\xvec)/\gamma_e = \mu_0 M_s(\xvec)/\gamma_0$ and magnetization frequency $\omega_M(\xvec) := \gamma_0 M_s(\xvec)$ ($\omega_{M,\max} := \gamma_0 M_{s,\max}$). The exchange stiffness $A_{\mathrm{ex}} \in L^\infty$ satisfies $0 < A_{\min} \le A_{\mathrm{ex}} \le A_{\max} < \infty$, Gilbert damping $\alpha \in L^\infty$ satisfies $0 < \alpha_{\min} \le \alpha \le \alpha_{\max} < \infty$, and $D \in L^\infty$ is the Dzyaloshinskii--Moriya constant. We write $\|\mathcal{T}\| := \|\mathcal{T}\|_{L^2\to L^2}$ for bounded operator norms, $\|\mathcal{T}\|_{c_g} := \|c_g^{-1/2}\mathcal{T}c_g^{-1/2}\|_{L^2\to L^2}$ for frequency-weighted operator norms, and use the $2\times 2$ symplectic/Pauli matrices
+\[
+J := \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}, \qquad \sigma_y := iJ = \begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix}, \qquad \sigma_x := \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}.
+\]
+For small transverse magnetization perturbations $\mvec(\xvec,t)$ around an equilibrium $\mvec_0$ with quadratic free energy $E[\mvec] = \frac{1}{2}\langle\mvec, \Hcal\mvec\rangle$, the linearized damped Landau--Lifshitz--Gilbert (LLG) equation reads
+\begin{equation}
+c_g J \partial_t\mvec + \alpha c_g \partial_t\mvec + \Hcal\mvec = \mathbf{0},
+\label{eq:llg_lin}
+\end{equation}
+which in the lossless harmonic regime $\mvec(\xvec,t) = \mathrm{Re}(\uvec(\xvec)e^{-i\omega t})$ becomes the generalized Hermitian Krein pencil
+\begin{equation}
+\Hcal(k)\uvec = \omega\,\Gcal\uvec, \qquad \Gcal := c_g \sigma_y.
+\label{eq:krein_pencil}
+\end{equation}
+
+For translationally invariant 3D waveguides $\Omega = \R_x \times S$ with nonempty bounded Lipschitz cross-section $S \subset \R^2$ (possibly disconnected, e.g., coupled multilayers or nanowire arrays) and wavevector $k \in \R$ ($\partial_x \mapsto ik$), the nonlocal magnetostatic field of any $\Mvec \in L^2(S;\C^3)$ (extended by $\mathbf{0}$ outside $S$) is $\mathbf{h}_k = -\nabla_k \phi_k$, where for $k \neq 0$ the potential $\phi_k \in H^1(\R^2;\C)$ is the unique weak solution of $-\Delta_\perp\phi_k + k^2\phi_k = -\nabla_\perp\cdot\Mvec_\perp - ik M_x$ in $\mathcal{D}'(\R^2)$ (decaying exponentially away from compact $S$), and for $k=0$ the potential $\phi_0 \in \dot{H}^1(\R^2)$ (Beppo Levi space modulo constants) uniquely satisfies $-\Delta_\perp\phi_0 = -\nabla_\perp\cdot\Mvec_\perp$ with $\nabla_\perp\phi_0 \in L^2(\R^2;\C^2)$. By Plancherel's theorem~\cite{folland1999} on $\R^2$ with $\qvec = (q_y, q_z)$,
+\begin{equation}
+\langle\Mvec, \Pgrad\Mvec\rangle_{L^2(\R^2)} := \int_{\R^2}\left(|\nabla_\perp\phi_k|^2 + k^2|\phi_k|^2\right)\dd^2 r_\perp = \int_{\R^2}\frac{|k\widehat{M}_x + q_y\widehat{M}_y + q_z\widehat{M}_z|^2}{k^2 + q_y^2 + q_z^2}\frac{\dd^2 q}{(2\pi)^2},
+\label{eq:demag_proj}
+\end{equation}
+so $\Pgrad$ is an orthogonal projection on $L^2(\R^2;\C^3)$ and its compression $\Pmat_k := \chi_S \Pgrad \chi_S$ to $L^2(S;\C^3)$ is bounded Hermitian satisfying $0 \preceq \Pmat_k \preceq I$. The magnetostatic operator is $\Hcal_{\mathrm{dip}}(k) = \mu_0 M_s \Pmat_k M_s$ restricted to the local tangent bundle $T_{\mvec_0} S^2$.
+
+\subsection{Master Operator Lemma}
+
+\begin{lemma}[Definite Krein Pencil Minimax and Relative Perturbation Enclosure]
+\label{lem:master}
+Let $\mathscr{H}$ be a separable complex Hilbert space, let $\mathscr{V} \hookrightarrow \mathscr{H}$ be a densely embedded Hilbert space, and let $\Hcal_0:\mathscr{V}\to\mathscr{V}'$ be a bounded, Hermitian, strictly coercive operator. Let $\Delta:\mathscr{V}\to\mathscr{V}'$ be Hermitian and $\Hcal_0$-form-bounded such that the dimensionless contraction operator $\Ncal := \Hcal_0^{-1/2}\Delta\Hcal_0^{-1/2} \in \mathcal{B}(\mathscr{H})$ satisfies $\eta := \|\Ncal\|_{\mathscr{H}\to\mathscr{H}} < 1$. Let $\Gcal \in \mathcal{B}(\mathscr{H})$ be bounded Hermitian with positive spectral subspace of rank $r_+ \in \{1,2,\dots,\infty\}$ such that $\Kcal_0 := \Hcal_0^{-1/2}\Gcal\Hcal_0^{-1/2} \in \mathcal{B}(\mathscr{H})$ is compact self-adjoint (automatically satisfied whenever $\mathscr{V}\hookrightarrow\mathscr{H}$ is compact, and verified blockwise in Theorems~\ref{thm:afm} and~\ref{thm:polaron}). Set $\Hcal := \Hcal_0 + \Delta$. Then:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \emph{(Definiteness and discrete spectrum)} $\Hcal$ is strictly coercive on $\mathscr{V}$ if and only if $\Ncal$ has a uniform spectral gap above $-I$ (i.e., $\Ncal \succeq -(1-\varepsilon)I$ for some $\varepsilon > 0$, guaranteed by $\eta < 1$). The pencil $\Hcal\psi = \omega\Gcal\psi$ ($\psi\in\mathscr{V}$) has a discrete sequence of positive eigenvalues $0 < \omega_1 \le \omega_2 \le \dots$ (counted with multiplicity, up to $r_+$, accumulating only at $+\infty$ when $r_+ = \infty$) satisfying the Krein Courant--Fischer principle~\cite{li1994,nakic2020,lein2019}
+\begin{equation}
+\omega_n = \min_{\substack{V \subset \mathscr{V},\;\dim V = n \\ \langle\psi,\Gcal\psi\rangle > 0\;\forall\psi\in V\setminus\{0\}}}\;\max_{\psi\in V\setminus\{0\}}\frac{\langle\psi,\Hcal\psi\rangle}{\langle\psi,\Gcal\psi\rangle} \qquad (1 \le n \le r_+).
+\label{eq:krein_minimax}
+\end{equation}
+\item \emph{(Two-sided relative perturbation enclosure)} Letting $0 < \omega_1^{(0)} \le \omega_2^{(0)} \le \dots$ denote the positive eigenvalues of $\Hcal_0\psi = \omega\Gcal\psi$, every $1 \le n \le r_+$ obeys
+\begin{equation}
+(1 - \eta)\,\omega_n^{(0)} \le \omega_n \le (1 + \eta)\,\omega_n^{(0)}.
+\label{eq:master_enclosure}
+\end{equation}
+\item \emph{(Odd-perturbation nonreciprocity and ratio ceiling)} Letting $\omega_n(\pm)$ denote the positive eigenvalues of $(\Hcal_0 \pm \Delta)\psi = \omega\Gcal\psi$, every $1 \le n \le r_+$ obeys (with strictly positive denominators $\omega_n(\pm) \ge (1-\eta)\omega_n^{(0)} > 0$)
+\begin{equation}
+|\omega_n(+) - \omega_n(-)| \le 2\eta\,\omega_n^{(0)}, \qquad \frac{|\omega_n(+) - \omega_n(-)|}{\omega_n(+) + \omega_n(-)} \le \eta, \qquad \frac{\omega_n(+)}{\omega_n(-)} \le \frac{1 + \eta}{1 - \eta}.
+\label{eq:master_odd}
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1 (Form sandwich):} Because $\Ncal = \Hcal_0^{-1/2}\Delta\Hcal_0^{-1/2}$ is bounded Hermitian with $\|\Ncal\| = \eta < 1$, substituting $\phi = \Hcal_0^{1/2}\psi$ for $\psi\in\mathscr{V}$ gives $\langle\psi,(\Hcal_0\pm\Delta)\psi\rangle = \langle\phi,(I\pm\Ncal)\phi\rangle_{\mathscr{H}}$ and hence
+\[
+(1-\eta)\langle\psi,\Hcal_0\psi\rangle \le \langle\psi,(\Hcal_0\pm\Delta)\psi\rangle \le (1+\eta)\langle\psi,\Hcal_0\psi\rangle \qquad \forall\psi\in\mathscr{V}.
+\]
+Since $1-\eta > 0$, both $\Hcal_0\pm\Delta$ are strictly coercive on $\mathscr{V}$ and their square roots are isomorphisms $\mathscr{V}\to\mathscr{H}$~\cite{kato1976}.
+
+\emph{Step 2 (Compact self-adjoint reduction):} Setting $\phi = \Hcal^{1/2}\psi \in \mathscr{H}$ transforms $\Hcal\psi = \omega\Gcal\psi$ ($\omega>0$) into $\Kcal\phi = \omega^{-1}\phi$ where $\Kcal := \Hcal^{-1/2}\Gcal\Hcal^{-1/2} = S^*\Kcal_0 S \in \mathcal{B}(\mathscr{H})$ with bounded isomorphism $S := \Hcal_0^{1/2}\Hcal^{-1/2} \in \mathcal{B}(\mathscr{H})$ ($\|S\|\le (1-\eta)^{-1/2}$). Thus $\Kcal$ is compact self-adjoint whenever $\Kcal_0$ is compact. Moreover, because $\Hcal^{-1/2}(\mathscr{H}) = \mathscr{V}$ is dense in $\mathscr{H}$ and $\Hcal^{-1/2}$ is injective, Sylvester's inertia / density preserves the positive spectral rank $r_+$ of $\Kcal$.
+
+\emph{Step 3 (Minimax and monotonicity):} By the Hilbert--Schmidt spectral theorem and Courant--Fischer principle~\cite{reedsimon1978} for the positive eigenvalues $\lambda_n^+(\Kcal) = \omega_n^{-1} > 0$,
+\[
+\frac{1}{\omega_n} = \max_{\dim W = n}\min_{\phi\in W\setminus\{0\}}\frac{\langle\phi,\Kcal\phi\rangle}{\langle\phi,\phi\rangle} = \max_{\dim V = n}\min_{\psi\in V\setminus\{0\}}\frac{\langle\psi,\Gcal\psi\rangle}{\langle\psi,\Hcal\psi\rangle}.
+\]
+Since $\lambda_n^+(\Kcal)>0$, every maximizing $n$-dimensional subspace satisfies $\langle\psi,\Gcal\psi\rangle > 0$ on $V\setminus\{0\}$; taking reciprocals gives~\eqref{eq:krein_minimax}. Applying Step~1 pointwise to the Rayleigh quotient in~\eqref{eq:krein_minimax} yields~\eqref{eq:master_enclosure}.
+
+\emph{Step 4 (Odd-perturbation bounds):} Applying~\eqref{eq:master_enclosure} to both $\Hcal_0+\Delta$ and $\Hcal_0-\Delta$ immediately gives $|\omega_n(+)-\omega_n(-)| \le 2\eta\omega_n^{(0)}$ and $r := \omega_n(+)/\omega_n(-) \in [\frac{1-\eta}{1+\eta}, \frac{1+\eta}{1-\eta}]$. Because $r \mapsto (r-1)/(r+1)$ increases monotonically on $(0,\infty)$ and maps $[\frac{1-\eta}{1+\eta}, \frac{1+\eta}{1-\eta}]$ onto $[-\eta,+\eta]$, we obtain~\eqref{eq:master_odd}.
+\end{proof}
+
+\section{Theorem 1: Nonreciprocal Spin Waves in Waveguides}
+\label{sec:thm1}
+
+\begin{theorem}[All-Band 3D Magnonic Nonreciprocity, Energy Equipartition, and DMI Shift]
+\label{thm:nonreciprocity}
+Let $S \subset \R^2$ be a nonempty bounded Lipschitz waveguide cross-section (possibly disconnected) with equilibrium $\mvec_0 \in W^{1,\infty}(S;S^2)$ (admitting a right-handed $W^{1,\infty}$ local orthonormal tangent frame on each component) and measurable parameters $M_s, A_{\mathrm{ex}}, K_1, K_2, D \in L^\infty(S)$ (saturation magnetization, exchange stiffness, two anisotropy constants, and DMI constant; $M_s \ge M_{s,\min} > 0$, $A_{\mathrm{ex}} \ge A_{\min} > 0$). For wavevector $k \in \R$, decompose the linearized dipole--exchange--anisotropy--DMI operator on $\mathscr{V} = H^1(S;\C^2)$ as $\Hcal(k) = \Hcal_{\mathrm{even}}(k) + \Hcal_{\mathrm{odd}}(k)$, where $\Hcal_{\mathrm{even}}(-k) = \Hcal_{\mathrm{even}}(k)$ is strictly coercive on $H^1(S;\C^2)$ and $\Hcal_{\mathrm{odd}}(-k) = -\Hcal_{\mathrm{odd}}(k)$ is Hermitian and $\Hcal_{\mathrm{even}}(k)$-form-bounded. Define the dimensionless nonreciprocity contraction norm
+\begin{equation}
+\eta_{\mathrm{NR}}(k) := \left\|\Hcal_{\mathrm{even}}(k)^{-1/2}\,\Hcal_{\mathrm{odd}}(k)\,\Hcal_{\mathrm{even}}(k)^{-1/2}\right\|_{L^2(S;\C^2)\to L^2(S;\C^2)}.
+\label{eq:eta_nr}
+\end{equation}
+Then simultaneous strict energetic stability (coercivity of both $\Hcal(+k)$ and $\Hcal(-k)$ on $H^1(S;\C^2)$) holds if and only if $\eta_{\mathrm{NR}}(k) < 1$. Under $\eta_{\mathrm{NR}}(k) < 1$, let $0 < \omega_1(\pm k) \le \omega_2(\pm k) \le \dots$ and $0 < \omega_1^{(0)}(k) \le \omega_2^{(0)}(k) \le \dots$ be the positive spin-wave bands of $\Hcal(\pm k)\psi = \omega c_g\sigma_y\psi$ and $\Hcal_{\mathrm{even}}(k)\psi = \omega c_g\sigma_y\psi$, respectively. Then:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \emph{(All-band enclosure)} For every band $n \ge 1$ and every $k \in \R$:
+\begin{equation}
+(1 - \eta_{\mathrm{NR}}(k))\,\omega_n^{(0)}(k) \le \omega_n(\pm k) \le (1 + \eta_{\mathrm{NR}}(k))\,\omega_n^{(0)}(k),
+\label{eq:t1_enclosure}
+\end{equation}
+\begin{equation}
+\begin{gathered}
+|\omega_n(+k) - \omega_n(-k)| \le 2\eta_{\mathrm{NR}}(k)\,\omega_n^{(0)}(k), \\
+\frac{|\omega_n(+k) - \omega_n(-k)|}{\omega_n(+k) + \omega_n(-k)} \le \eta_{\mathrm{NR}}(k), \qquad \frac{\omega_n(+k)}{\omega_n(-k)} \le \frac{1 + \eta_{\mathrm{NR}}(k)}{1 - \eta_{\mathrm{NR}}(k)},
+\end{gathered}
+\label{eq:t1_ceiling}
+\end{equation}
+with $\eta_{\mathrm{NR}}(0) = 0$ and $\omega_n(+0) = \omega_n(-0)$. Sharpness of~\eqref{eq:t1_ceiling} is attained whenever $\Hcal_{\mathrm{odd}}(k) = a(k)\Gcal$ on a uniform reciprocal single-mode pencil with $\Hcal_{\mathrm{even}}^{-1/2}\Gcal\Hcal_{\mathrm{even}}^{-1/2} = (\omega_1^{(0)})^{-1}\sigma_y$ (e.g., uniform $D/M_s$ with no $k$-odd dipolar part, $\Hcal_{\mathrm{dip,odd}}=0$, on a spatially uniform mode, where $\eta_{\mathrm{NR}}(k) = |a(k)|/\omega_1^{(0)} < 1$ and $\omega_1(\pm k) = \omega_1^{(0)} \pm a(k)$ achieves $|\omega_1(+k)-\omega_1(-k)|/(\omega_1(+k)+\omega_1(-k)) = \eta_{\mathrm{NR}}(k)$).
+\item \emph{(Collinear pure-dipolar specialization, equipartition, and strip norm ceiling)} Suppose $\mvec_0 \equiv \yhat$ in the right-handed Damon--Eshbach triad $(\zhat,\xhat,\yhat)$ with dynamic perturbation $\uvec = (m_z, m_x)^T$, $D \equiv 0$, and $\Hcal_{\mathrm{even}}(k) = \diag(H_z(k), H_x(k))$ with real symmetric $H_z(k) \succeq c_g \omega_{z,\min}(k)$ and $H_x(k) \succeq c_g \omega_{x,\min}(k)$ ($\omega_{z,\min}(k),\omega_{x,\min}(k) > 0$). Then:
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=1pt]
+\item Under $U := \diag(I, iI)$, $\tilde{\Hcal}(k) = U^\dagger\Hcal(k)U = \begin{pmatrix} H_z & -B_k \\ B_k & H_x \end{pmatrix}$ is real symmetric with $B_k := \mu_0 M_s K_k M_s$ skew-symmetric ($K_k := -\chi_S k\partial_z(-\Delta_\perp+k^2)^{-1}\chi_S$); hence a real transformed eigenbasis can be chosen, and every real transformed eigenmode $\uvec = (\tilde{u}, i\tilde{v})^T$ (real $\tilde{u},\tilde{v}$) satisfies exact transverse energy equipartition $\langle\tilde{u}, H_z(k)\tilde{u}\rangle = \langle\tilde{v}, H_x(k)\tilde{v}\rangle$.
+\item Whenever $S \subset \R_y \times [a, a+h]$ lies in a horizontal strip of thickness $h > 0$:
+\begin{equation}
+\|K_k\|_{L^2(S)\to L^2(S)} \le \Lambda_{\mathrm{DE}}(|k|h) := \min\!\left(\frac{1}{2},\;\frac{|k|h}{2}\right) \le \frac{1}{2},
+\label{eq:t1_strip}
+\end{equation}
+and hence
+\begin{equation}
+\eta_{\mathrm{NR}}^{\mathrm{dip}}(k) = \left\|H_z(k)^{-1/2} B_k H_x(k)^{-1/2}\right\| \le \frac{\omega_{M,\max}\,\min(1/2, |k|h/2)}{\sqrt{\omega_{z,\min}(k)\,\omega_{x,\min}(k)}}.
+\label{eq:t1_dip_eta}
+\end{equation}
+\item If $S$ and all material and static bias/local stiffness profiles $(M_s, A_{\mathrm{ex}}, K_z, K_x, H_{\mathrm{bias}})$, where $K_z$ and $K_x$ are the local anisotropy stiffnesses for $m_z$ and $m_x$ and $H_{\mathrm{bias}}$ is the static bias field, are invariant under reflection $z \mapsto -z$, then $\omega_n(+k) = \omega_n(-k)$ identically for all $n \ge 1$ and $k \in \R$.
+\end{enumerate}
+\item \emph{(Interfacial DMI shift and coupled triangle bound)} In the Damon--Eshbach equilibrium $\mvec_0 \equiv +\yhat$ with film normal $\zhat$, propagation along $\xhat$, and transverse frame $(m_z,m_x)$, the interfacial DMI energy $E_D = \int D(\rvec_\perp)(m_z\partial_x m_x - m_x\partial_x m_z)\dd V$ with $e^{i(kx-\omega t)}$ yields $\Hcal_{\mathrm{DMI}}(k) = -2k D(\rvec_\perp)\sigma_y$ (note that the full 3D interfacial DMI density also contains a linear edge term in $\partial_y m_z$, so a spatially uniform equilibrium $\mvec_0 \equiv +\yhat$ is an explicit standing hypothesis on finite-width or laterally varying-$D$ cross-sections):
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=1pt]
+\item Assume the Damon--Eshbach equilibrium above with constant $D/M_s$ across $S$, and assume the DMI-free operator $\Hcal^{\mathrm{no\text{-}DMI}}(\pm k) := \Hcal(\pm k) - \Hcal_{\mathrm{DMI}}(\pm k)$ (arising from a real-space energy functional so $\overline{\Hcal^{\mathrm{no\text{-}DMI}}(k)} = \Hcal^{\mathrm{no\text{-}DMI}}(-k)$) is strictly coercive and reciprocal ($\omega_n^{\mathrm{no\text{-}DMI}}(+k) = \omega_n^{\mathrm{no\text{-}DMI}}(-k)$, e.g., any $z$-mirror-symmetric cross-section with $z$-mirror-symmetric material and static bias/local stiffness profiles, where $R K_k R = -K_k$ for the reflection $R$: $z\mapsto-z$, even when $K_k \neq 0$) with lowest bare frequency $\omega_1^{\mathrm{no\text{-}DMI}}(k) > 2\gamma_e |D||k|/M_s$ (which ensures strict coercivity of $\Hcal(\pm k)$ and rules out zero-crossings and band relabeling). Then every band $n \ge 1$ obeys the shape- and ellipticity-independent rigid shift (generalizing the uniform-slab formula~\cite{moon2013,di2015,henry2016})
+\begin{equation}
+\omega_n(+k) - \omega_n(-k) = -\frac{4\gamma_e D}{M_s}\,k.
+\label{eq:t1_dmi_exact}
+\end{equation}
+More generally, for any equilibrium orientation where the odd DMI operator is proportional to the Krein weight, $\Hcal_{\mathrm{DMI}}(k) = a(k)\Gcal$ ($a(-k)=-a(k)$), the same bare-reciprocity and spectral-margin hypotheses ($\omega_n^{\mathrm{no\text{-}DMI}}(+k)=\omega_n^{\mathrm{no\text{-}DMI}}(-k)$ and $\omega_1^{\mathrm{no\text{-}DMI}}(k) > |a(k)|$) yield $\omega_n(+k)-\omega_n(-k) = 2a(k)$ for all $n \ge 1$.
+\item For arbitrary inhomogeneous $D(\rvec_\perp)$ and asymmetric dipolar cross-sections combined under the collinear diagonal even-block hypotheses of Part~2 ($\mvec_0 = \yhat$, $\Hcal_{\mathrm{even}}(k) = \diag(H_z(k),H_x(k))$),
+\begin{equation}
+\eta_{\mathrm{NR}}(k) \le \eta_{\mathrm{NR}}^{\mathrm{dip}}(k) + \frac{2|k|\,\|D/c_g\|_\infty}{\sqrt{\omega_{z,\min}(k)\,\omega_{x,\min}(k)}}.
+\label{eq:t1_dmi_dip}
+\end{equation}
+\end{enumerate}
+\item \emph{(Failure of the naive additive dipolar ceiling under abstract norm bounds)} On any bounded cross-section $S$, $\|K_k\| < 1/2$ strictly because equality in the Plancherel bound requires Fourier support on the measure-zero points $(q_y, q_z) = (0, \pm k)$. Nevertheless, there exists an explicit finite-dimensional $3\times 3$ matrix realization satisfying the abstract norm hypotheses ($\|K_k\| = 1/2$, uniform $M_s$, positive-semidefinite dipolar block, and crossed anisotropies $H_z \neq H_x$) for which $|\omega_3(+k) - \omega_3(-k)| = 4.057\,\omega_M > 4\,\omega_M$, demonstrating that the abstract operator-norm inequalities alone cannot force an additive ceiling $|\Delta\omega_n| \le \omega_M$ on $\Delta\omega_n := \omega_n(+k)-\omega_n(-k)$ and explaining why the dimensionless relative ceiling~\eqref{eq:t1_ceiling} is the sharp universal form.
+\end{enumerate}
+\end{theorem}
+
+The proof stands in Appendix~\ref{app:thm1}.
+
+\begin{remark}[Axial magnetization]
+In contrast to part~(3a), for an axially magnetized waveguide $\mvec_0 \equiv +\xhat$ the full interfacial DMI density retains only a $k$-independent quadratic $\partial_y$ term and produces no $k$-odd rigid shift.
+\end{remark}
+
+\begin{remark}[Exchange-amplified nonreciprocity in multilayers]
+In asymmetric magnetic multilayers with strong interlayer exchange contrast~\cite{negrete2026}, dipolar-induced mode-profile asymmetry drives an exchange contribution to $|\omega_n(+k)-\omega_n(-k)|$ that can exceed the direct dipolar contribution by orders of magnitude even at $D=0$; Theorem~\ref{thm:nonreciprocity} is consistent with this mechanism, because it caps the dimensionless asymmetry $|\omega_n(+k)-\omega_n(-k)|/(\omega_n(+k)+\omega_n(-k)) \le \eta_{\mathrm{NR}}(k) < 1$ rather than imposing an additive $\omega_M$ cap on $|\Delta\omega_n|$.
+\end{remark}
+
+\section{Theorem 2: Spin Seebeck Conversion in Slabs and in Three-Dimensional Bodies}
+\label{sec:thm2}
+
+\begin{theorem}[3D Coupled Onsager Spin-Seebeck Ceiling and Strict 1D-vs-3D Confinement Separation]
+\label{thm:sse}
+Let $\Omega \subset \R^3$ be a nonempty bounded Lipschitz domain (connected, or a finite union of bounded Lipschitz connected components $\Omega_j$) with boundary partition $\partial\Omega = \Gamma_H \cup \Gamma_C \cup \Gamma_{\mathrm{ins}}$ satisfying $\dist(\Gamma_H,\Gamma_C) > 0$ and $\mathcal{H}^2(\Gamma_H\cap\partial\Omega_j)>0$, $\mathcal{H}^2(\Gamma_C\cap\partial\Omega_j)>0$ on every connected component $\Omega_j$ (in particular, $\mathcal{H}^2(\Gamma_H)>0$ and $\mathcal{H}^2(\Gamma_C)>0$ when $\Omega$ is connected), and heavy-metal spin-sink interface $\Gamma_{\mathrm{HM}} \subset \partial\Omega$ with $\mathcal{H}^2(\Gamma_{\mathrm{HM}}) > 0$, where $\mathcal{H}^2$ is the surface measure (covering both longitudinal $\Gamma_{\mathrm{HM}}\subset\Gamma_C$ and nonlocal lateral $\Gamma_{\mathrm{HM}}\subset\Gamma_{\mathrm{ins}}$ detectors). Let the linear-response Onsager tensor
+\[
+\Lmat(\xvec) = \begin{pmatrix} \sigma_m(\xvec) & L_{mT}(\xvec) \\ L_{mT}(\xvec) & \kappa(\xvec)/T_0 \end{pmatrix} \in L^\infty(\Omega;\R^{2\times 2}_{\mathrm{sym}})
+\]
+be uniformly positive definite on $\Omega$, where $T_0>0$ is the reference temperature, $\sigma_m$ the magnon spin conductivity, $\kappa$ the thermal conductivity, and $L_{mT}$ the spin Seebeck coefficient (with open-circuit thermal conductivity $\kappa_{\mathrm{oc}} := \kappa - L_{mT}^2 T_0/\sigma_m > 0$ and local magnonic figure of merit $z_m T_0(\xvec) := L_{mT}^2 T_0/(\sigma_m\kappa_{\mathrm{oc}}) \ge 0$, and $z_{\max} := \esssup_{\xvec\in\Omega}\,(z_mT_0(\xvec)) < \infty$), let $g_{\mathrm{sr}} \in L^\infty(\Omega)$ ($g_{\mathrm{sr}} \ge g_{\min} > 0$) be the bulk magnon spin-relaxation rate, and let $G_s \in L^\infty(\Gamma_{\mathrm{HM}})$ ($G_s \ge G_{\min} > 0$) be the interfacial spin-mixing conductance. With bulk magnon spin flux $\jvec_m := -(\sigma_m\nabla\mu + L_{mT}\nabla\tau)$ and heat flux $\jvec_q := -(L_{mT}T_0\nabla\mu + \kappa\nabla\tau)$, define the terminal spin current $I_s := \int_{\Gamma_{\mathrm{HM}}} \jvec_m\cdot\nvec\dd S = \int_{\Gamma_{\mathrm{HM}}} G_s(\mu - v)\dd S$ (outward into the detector) and heat current $Q := -\langle\jvec_q\cdot\nvec, 1\rangle_{\Gamma_H} = \langle\jvec_q\cdot\nvec, 1\rangle_{\Gamma_C}$ (from hot to cold, defined rigorously for $L^\infty$ coefficients on Lipschitz boundaries via weak conormal-trace duality against $H^1(\Omega)$ test functions equal to $1$ on $\Gamma_H$ and $0$ on $\Gamma_C$, reducing to $-\int_{\Gamma_H}\jvec_q\cdot\nvec\dd S = \int_{\Gamma_C}\jvec_q\cdot\nvec\dd S$ for smooth fields). Consider the weak solution $(\mu,\tau)\in H^1(\Omega)\times H^1(\Omega)$ (magnon chemical potential and temperature deviation) of the conserved-heat, scalar-spin-relaxation, zero-interfacial-thermospin-cross-coupling reduction of the Cornelissen--Bauer--Duine system~\cite{cornelissen2016} (omitting the bulk magnon--phonon heat relaxation and cross-relaxation terms in Eqs.~(5)--(6) of Ref.~\cite{cornelissen2016}), with $\tau|_{\Gamma_H}=\Delta T > 0$, $\tau|_{\Gamma_C}=0$, and uniform external spin-load potential $\mu_{\mathrm{load}} = v \in \R$:
+\begin{equation}
+\begin{cases}
+-\nabla\cdot(\sigma_m\nabla\mu + L_{mT}\nabla\tau) + g_{\mathrm{sr}}\mu = 0 & \text{in }\Omega, \\
+-\nabla\cdot(L_{mT} T_0\nabla\mu + \kappa\nabla\tau) = 0 & \text{in }\Omega,
+\end{cases}
+\label{eq:cbd_pde}
+\end{equation}
+subject to $\jvec_m\cdot\nvec = G_s(\mu - v)$ on $\Gamma_{\mathrm{HM}}$, $\jvec_m\cdot\nvec = 0$ on $\partial\Omega\setminus\Gamma_{\mathrm{HM}}$, and $\jvec_q\cdot\nvec = 0$ on $\Gamma_{\mathrm{ins}}$. Let $\psi \in H^1(\Omega)$ be the unique weak solution of the auxiliary Yukawa--Robin adjoint problem
+\begin{equation}
+-\nabla\cdot(\sigma_m\nabla\psi) + g_{\mathrm{sr}}\psi = 0 \quad\text{in }\Omega, \qquad \sigma_m\partial_n\psi + G_s\psi = G_s \quad\text{on }\Gamma_{\mathrm{HM}}, \qquad \sigma_m\partial_n\psi = 0 \quad\text{on }\partial\Omega\setminus\Gamma_{\mathrm{HM}}.
+\label{eq:yukawa_adj}
+\end{equation}
+Then $0 \le \psi \le 1$ a.e., the 3D screened spin admittance $Y_{\mathrm{spin}}(\Omega,\Gamma_{\mathrm{HM}}) := \int_{\Gamma_{\mathrm{HM}}} G_s(1-\psi)\dd S > 0$ is strictly positive, and the 3D geometric screening factor
+\begin{equation}
+\Xi(\Omega,\Gamma_{\mathrm{HM}}) := \frac{\int_\Omega \sigma_m|\nabla\psi|^2\dd x}{Y_{\mathrm{spin}}(\Omega,\Gamma_{\mathrm{HM}})} = 1 - \frac{\int_\Omega g_{\mathrm{sr}}\psi^2\dd x + \int_{\Gamma_{\mathrm{HM}}} G_s(1-\psi)^2\dd S}{Y_{\mathrm{spin}}(\Omega,\Gamma_{\mathrm{HM}})} \in (0, 1).
+\label{eq:xi_def}
+\end{equation}
+Furthermore:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \emph{(Full-$2\times 2$ coupled efficiency ceiling for all $z_m T_0 \in (0,\infty)$)} With short-circuit spin current $I_s^{\mathrm{sc}}$ ($v=0$), open-circuit potential $v_{\mathrm{oc}}$ ($I_s=0$), heat currents $Q_{\mathrm{sc}}$ (at $v=0$) and $Q_{\mathrm{oc}}$ (at $I_s=0$), Carnot efficiency $\eta_C := \Delta T/T_0$, and global effective figure of merit $Z_s^{\mathrm{eff}}(\Omega)T_0 := \frac{I_s^{\mathrm{sc}} v_{\mathrm{oc}}}{Q_{\mathrm{oc}}\eta_C} = \frac{I_s^{\mathrm{sc}} v_{\mathrm{oc}}}{Q_{\mathrm{sc}}\eta_C - I_s^{\mathrm{sc}} v_{\mathrm{oc}}}$, the maximum spin-power conversion efficiency in the physical power-generation regime $\eta_{\mathrm{SSE}}(\Omega) := \max_{v:\,Q(v)>0,\,I_s(v)v\ge 0} (I_s(v) v / Q(v))$ obeys~\cite{cahaya2014} (with strict inequality $Z_s^{\mathrm{eff}} T_0 < z_{\max}$ whenever $z_{\max} > 0$)
+\begin{equation}
+\begin{gathered}
+Z_s^{\mathrm{eff}}(\Omega)T_0 \le z_{\max}\,\Xi(\Omega,\Gamma_{\mathrm{HM}}) \le z_{\max} \quad (< z_{\max}\text{ for }z_{\max}>0), \\
+\frac{\eta_{\mathrm{SSE}}(\Omega)}{\eta_C} = \frac{\sqrt{1+Z_s^{\mathrm{eff}}T_0}-1}{\sqrt{1+Z_s^{\mathrm{eff}}T_0}+1} \le \frac{\sqrt{1+z_{\max}\Xi(\Omega,\Gamma_{\mathrm{HM}})}-1}{\sqrt{1+z_{\max}\Xi(\Omega,\Gamma_{\mathrm{HM}})}+1}.
+\end{gathered}
+\label{eq:t2_eff}
+\end{equation}
+\item \emph{(Exact adjoint reciprocity and decoupled current-to-heat ceiling)} For all $z_m T_0 \in (0,\infty)$, the short-circuit current ($v=0$) and open-circuit potential ($I_s=0$) obey, with the corresponding temperature fields $\tau_{\mathrm{sc}}$ and $\tau_{\mathrm{oc}}$,
+\begin{equation}
+I_s^{\mathrm{sc}} = -\int_\Omega L_{mT}\nabla\psi\cdot\nabla\tau_{\mathrm{sc}}\dd x, \qquad v_{\mathrm{oc}}\,Y_{\mathrm{spin}} = -\int_\Omega L_{mT}\nabla\psi\cdot\nabla\tau_{\mathrm{oc}}\dd x.
+\label{eq:t2_recip}
+\end{equation}
+In the decoupled-heat regime ($\jvec_q = -\kappa\nabla\tau$) with constant $L_{mT}/\kappa > 0$ and $\Gamma_{\mathrm{HM}} = \Gamma_C$, and with the heat flux densities $q_n^{\mathrm{out}} := \jvec_q\cdot\nvec$ on $\Gamma_C$ and $q_n^{\mathrm{in}} := -\jvec_q\cdot\nvec$ on $\Gamma_H$,
+\begin{equation}
+I_s^{\mathrm{sc}} = \frac{L_{mT}}{\kappa}\!\left(\langle q_n^{\mathrm{out}},\psi\rangle_{\Gamma_C} - \langle q_n^{\mathrm{in}},\psi\rangle_{\Gamma_H}\right) \le \frac{L_{mT}}{\kappa}\left(\esssup_{\Gamma_C}\psi\right)Q \le \frac{L_{mT}}{\kappa}\,Q,
+\label{eq:t2_sc_bound}
+\end{equation}
+with strict inequality $I_s^{\mathrm{sc}} < (L_{mT}/\kappa)Q$ whenever $\esssup_{\Gamma_C}\psi < 1$.
+\item \emph{(Exact homogeneous 1D-vs-3D geometric separation)} For a homogeneous isotropic medium ($\lambda_m := \sqrt{\sigma_m/g_{\mathrm{sr}}}$, $\Bi := G_s\lambda_m/\sigma_m > 0$) with a single heavy-metal detector:
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=1pt]
+\item Every homogeneous 1D planar slab of thickness $d > 0$, whose detector covers one entire face, obeys the strict ceiling
+\begin{equation}
+\Xi_{\mathrm{1D}}(d;\Bi) = \frac{\Bi}{\Bi + \tanh(d/\lambda_m)}\,\frac{\tanh(d/\lambda_m) - (d/\lambda_m)\sech^2(d/\lambda_m)}{2\tanh(d/\lambda_m)} < \frac{1}{2}\,\frac{\Bi}{1+\Bi} < \frac{1}{2},
+\label{eq:t2_1d}
+\end{equation}
+and in the decoupled-heat regime with cold-side detector $\Gamma_{\mathrm{HM}}=\Gamma_C$ and $L_{mT}/\kappa > 0$, $I_s^{\mathrm{sc}}/Q = \frac{L_{mT}}{\kappa}\frac{\Bi}{\Bi+\tanh(d/\lambda_m)}(1-\sech(d/\lambda_m)) < \frac{L_{mT}}{\kappa}\frac{\Bi}{1+\Bi}$.
+\item For every $\Bi > 0$, every fixed radius $R > \lambda_m/\Bi$, and all sufficiently large finite outer radii $R_{\mathrm{out}}$, the bounded 3D hemispherical shell $\Omega_{R,R_{\mathrm{out}}} = \{x\in\R^3_+: R < |x| < R_{\mathrm{out}}\}$ with heavy-metal contact at $|x|=R$ and zero spin flux on both $|x|=R_{\mathrm{out}}$ and the flat equatorial annular base $\{x_3 = 0,\; R < |x| < R_{\mathrm{out}}\}$ strictly exceeds the homogeneous 1D screening ceiling $\frac{1}{2}\Bi/(1+\Bi)$; as $R_{\mathrm{out}}\to\infty$, $\Xi(\Omega_{R,R_{\mathrm{out}}})$ converges to the exterior hemispherical curve
+\begin{equation}
+\begin{gathered}
+\Xi_{\mathrm{3D}}(R;\Bi) = \frac{\Bi}{\Bi + 1 + \lambda_m/R}\,\frac{1 + R/(2\lambda_m)}{1 + R/\lambda_m}, \\
+\Xi_{\mathrm{3D}}(R;\Bi) > \frac{1}{2}\,\frac{\Bi}{1+\Bi}\quad\Longleftrightarrow\quad R > \frac{\lambda_m}{\Bi},
+\end{gathered}
+\label{eq:t2_3d}
+\end{equation}
+which attains its unique maximum over $R > 0$ along the optimized radius family $R_*(\Bi) = \frac{2\lambda_m}{\sqrt{1+2\Bi}-1} \sim \sqrt{2/\Bi}\,\lambda_m$, satisfying $\Xi_{\mathrm{3D}}(R_*(\Bi);\Bi)\to 1$ as $\Bi\to\infty$ (doubling the homogeneous 1D ceiling $1/2$, whereas at any fixed $R>0$ the limit as $\Bi\to\infty$ is $\frac{1+R/(2\lambda_m)}{1+R/\lambda_m} < 1$). Separating $\Xi$ separates the local-to-effective figure-of-merit ceiling $z_{\max}\Xi$ in~\eqref{eq:t2_eff}, rather than unconstrained optimized efficiencies across arbitrary material profiles.
+\end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+The proof stands in Appendix~\ref{app:thm2}.
+
+\begin{remark}[Layered slabs and thermal boundary resistance]
+\label{rem:layered}
+The 1D ceiling $\Xi_{\mathrm{1D}} < \frac{1}{2}\Bi/(1+\Bi)$ in Part~3(a) is specific to homogeneous single-detector slabs; layered heterogeneous 1D stacks (with sharply contrasting $\sigma_m, g_{\mathrm{sr}}$ near $\Gamma_{\mathrm{HM}}$) can exceed $1/2$ while still obeying the universal bound~\eqref{eq:t2_eff}. For example, in dimensionless units, two layers of thickness $1$ with $\sigma_m=1$, with $g_{\mathrm{sr}}=0.01$ in the layer at the contact and $g_{\mathrm{sr}}=100$ in the other, and with $G_s=100$, give $\Xi = 0.942$. Moreover, replacing the Dirichlet thermal BC on $\Gamma_C$ by the natural coupled thermal Kapitza boundary condition $\jvec_q\cdot\nvec = -(T_0 L_{mT}\partial_n\mu + \kappa\partial_n\tau) = h_T\tau$, with thermal boundary conductance $h_T>0$ and the cold reservoir at $\tau=0$, and with zero interfacial Onsager cross-coupling ($L_{sq}^{\mathrm{int}}=0$) preserves the variational proof of~\eqref{eq:t2_eff} unchanged, adding only a nonnegative boundary dissipation term $\int_{\Gamma_C} \frac{h_T}{T_0}\tau^2\dd S$ to the dissipation functional $\Ecal(U,U)$ of Step~2 in Appendix~\ref{app:thm2}.
+\end{remark}
+
+\section{Theorem 3: Antiferromagnets and Altermagnets}
+\label{sec:thm3}
+
+\begin{theorem}[3D AFM Exchange-Enhanced Gap, Relativistic Velocity Ceiling, and Altermagnetic Splitting]
+\label{thm:afm}
+Let $S \subset \R^2$ be a nonempty bounded Lipschitz cross-section of a translationally invariant waveguide $\R_x\times S$ (or a layer/slab cross-section $\R^d\times S_{3-d}$, $d\in\{1,2\}$, for longitudinal wavevector $\kvec\in\R^d$ in Part~2, and likewise covering a nonempty bounded 3D Lipschitz domain $\Omega\subset\R^3$ at $\kvec=\mathbf{0}$ in Parts~1 and~3) of a compensated two-sublattice antiferromagnet or altermagnet ($M_A = M_B = M_s$, $c_g = M_s/\gamma_e$) with antiparallel equilibrium $\mvec_A^{(0)} = +\zhat$, $\mvec_B^{(0)} = -\zhat$. In the four-component transverse Cartesian basis $\Psi = (\mvec_A,\mvec_B)\in \mathscr{V}_{\mathrm{AF}}$ (with $\mathscr{V}_{\mathrm{AF}} = H^1(S;\C^4)$ or, in the continuum nonlinear-sigma-model reduction, $Q\mathscr{V}_{\mathrm{AF}} = L^2(S;\C^2)\times H^1(S;\C^2)$ for the unitary map $Q := \frac{1}{\sqrt{2}}\begin{pmatrix}I_2&I_2\\I_2&-I_2\end{pmatrix}$), consider the linearized two-sublattice Bogoliubov--de Gennes pencil $\Hcal_{\mathrm{AF}}(\kvec)\Psi = \omega\Gcal_{\mathrm{AF}}\Psi$, where $\Gcal_{\mathrm{AF}} = c_g\diag(+\sigma_y,-\sigma_y)$ and
+\begin{equation}
+\Hcal_{\mathrm{AF}}(\kvec) = \begin{pmatrix} J_{\mathrm{AF}} I_2 + H_0(\kvec) + \delta H(\kvec) + H_{\mathrm{dip}}(\kvec) & J_{\mathrm{AF}} I_2 + H_{\mathrm{inter}}(\kvec) + H_{\mathrm{dip}}(\kvec) \\ J_{\mathrm{AF}} I_2 + H_{\mathrm{inter}}(\kvec) + H_{\mathrm{dip}}(\kvec) & J_{\mathrm{AF}} I_2 + H_0(\kvec) - \delta H(\kvec) + H_{\mathrm{dip}}(\kvec) \end{pmatrix} \succ 0,
+\label{eq:afm_pencil}
+\end{equation}
+with inter-sublattice exchange $J_{\mathrm{AF}} \in L^\infty$ ($J_{\mathrm{AF}} \ge J_{\min} > 0$, $\omega_{E,\min} := \essinf(J_{\mathrm{AF}}/c_g)$), arbitrary 3D nonlocal magnetostatic operator $H_{\mathrm{dip}}(\kvec) = \mu_0 M_s \Pmat_\perp(\kvec) M_s$, where $\Pmat_\perp(\kvec)$ is the transverse block of the compressed magnetostatic projection of Section~\ref{sec:setup} ($0 \preceq H_{\mathrm{dip}}(\kvec) \preceq \mu_0 M_s^2 I_2$), symmetric intra- and inter-sublattice operators $H_0(\kvec), H_{\mathrm{inter}}(\kvec)$, and Hermitian altermagnetic/Zeeman splitting $\delta H(\kvec) = \frac{1}{2}(H_A(\kvec)-H_B(\kvec))$, where $H_A$ and $H_B$ are the intra-sublattice operators of the two sublattices. Define the magnetization and N\'eel blocks
+\[
+H_m(\kvec) := 2 J_{\mathrm{AF}} I_2 + H_{m,0}(\kvec) + 2 H_{\mathrm{dip}}(\kvec) \succ 0, \qquad H_n(\kvec) := H_0(\kvec) - H_{\mathrm{inter}}(\kvec) \succ 0,
+\]
+where $H_{m,0}(\kvec) := H_0(\kvec) + H_{\mathrm{inter}}(\kvec) \succeq 0$, $H_n(\kvec)$ is a closed strictly coercive exchange form on $H^1(S;\C^2)$ (compactly embedded in $L^2(S;\C^2)$), and in the full $H^1(S;\C^4)$ formulation $H_m(\kvec)$ is likewise a closed strictly coercive form on $H^1(S;\C^2)$. In the continuum Heisenberg / nonlinear-sigma-model regime ($H_{\mathrm{inter}} = -\frac{1}{2}H_{\mathrm{ex}}$, $H_0 = K_\perp + \frac{1}{2}H_{\mathrm{ex}}$, with the transverse anisotropy $K_\perp$ and the exchange operator $H_{\mathrm{ex}}$, whose part without $\kvec$ is $H_{\mathrm{ex},\perp}$), $H_{m,0} = K_\perp$ is bounded on $L^2$ and $\kvec$-independent while $H_n(\kvec) = K_\perp + H_{\mathrm{ex},\perp} + A_n(\xvec)|\kvec|^2 I_2$, with the exchange stiffness $A_n$ of the N\'eel vector, carries all exchange stiffness. Assume $\eta_{\mathrm{AM}}(\kvec) := \|H_m(\kvec)^{-1/2}\delta H(\kvec)H_n(\kvec)^{-1/2}\| < 1$. Let $0 < \omega_1(\kvec) \le \omega_2(\kvec) \le \dots$ be the positive magnon eigenfrequencies of~\eqref{eq:afm_pencil} and $0 < \omega_1^{(0)}(\kvec) \le \omega_2^{(0)}(\kvec) \le \dots$ those at $\delta H = 0$. Then:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \emph{(Exchange-enhanced antiferromagnetic resonance (AFMR) and $O(\omega_M/\omega_E)$ stray-field suppression)} At $\delta H = 0$, writing $\lambda_j(c_g^{-1/2}Hc_g^{-1/2})$ for the $j$-th eigenvalue of the form pencil $H\vvec = \lambda c_g\vvec$, and setting $\omega_{n,\mathrm{bare},j} := \lambda_j(c_g^{-1/2}H_n c_g^{-1/2})$ and $\omega_{m,\min/\max} := \lambda_{\min/\max}(c_g^{-1/2}H_m c_g^{-1/2})$, every band $j \ge 1$ obeys $\sqrt{\omega_{m,\min}(\kvec)\,\omega_{n,\mathrm{bare},j}(\kvec)} \le \omega_j^{(0)}(\kvec)$ (and $\omega_j^{(0)}(\kvec) \le \sqrt{\omega_{m,\max}(\kvec)\,\omega_{n,\mathrm{bare},j}(\kvec)}$ whenever $H_m(\kvec)$ is bounded on $L^2(S;\C^2)$). Moreover, enabling arbitrary anisotropic 3D nonlocal stray fields shifts every band by at most
+\begin{equation}
+1 \le \frac{\omega_j^{(0)}(\kvec; H_{\mathrm{dip}})}{\omega_j^{(0)}(\kvec; 0)} \le \sqrt{1 + \frac{\omega_{M,\max}}{\omega_{E,\min}}}.
+\label{eq:t3_stray}
+\end{equation}
+\item \emph{(Relativistic 3D magnon group-velocity ceiling)} Let $\delta H = 0$:
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=1pt]
+\item \emph{(Sigma-model / frozen bounded $H_m$)} Assume $H_m(\kvec) = H_m$ is $\kvec$-independent and bounded on $L^2(S;\C^2)$ and $H_n(\kvec) = H_{n,\perp} + A_n(\xvec)|\kvec|^2 I_2$ with positive $A_n\in L^\infty$ and strictly coercive transverse stiffness $H_{n,\perp}\succ 0$ on $H^1(S;\C^2)$ (so every band $\omega_j^{(0)}(\kvec) > 0$ globally on $\R^d$; if instead $H_{n,\perp}\succeq 0$ is only positive semidefinite with compact resolvent of $H_{n,\perp}+I$, the same global bound holds across $\kvec=\mathbf{0}$ when zero modes are retained in the sorted nonnegative spectrum $0 \le \omega_1^{(0)}(\kvec) \le \omega_2^{(0)}(\kvec) \le \dots$). Then every globally sorted band $\omega_j^{(0)}(\kvec)$ ($j \ge 1$) obeys the global Lipschitz bound across all $\kvec_1,\kvec_2 \in \R^d$ (including crossings)
+\begin{equation}
+\begin{gathered}
+\left|\omega_j^{(0)}(\kvec_1) - \omega_j^{(0)}(\kvec_2)\right| \le c_{\mathrm{AF}}^{\max}\,|\kvec_1 - \kvec_2|, \\
+c_{\mathrm{AF}}^{\max} := \left\|A_n^{1/2} c_g^{-1} H_m c_g^{-1} A_n^{1/2}\right\|^{1/2} \le \frac{\gamma_e}{M_{s,\min}}\sqrt{A_{n,\max}\,\|H_m\|},
+\end{gathered}
+\label{eq:t3_vel}
+\end{equation}
+and hence $|\nabla_{\kvec}\omega_j^{(0)}(\kvec)| \le c_{\mathrm{AF}}^{\max}$ at every differentiability point (in particular wherever $\omega_j^{(0)}(\kvec) > 0$ is strictly positive and simple in the full nonnegative spectrum, equivalently a simple positive eigenvalue of the first-order pencil~\eqref{eq:afm_pencil}, and a.e.\ in $\kvec$). If the unsplit operator preserves a closed $\kvec$-independent polarization sector $\mathscr{S} \subset H^1(S;\C^2)$, the same global Lipschitz bound~\eqref{eq:t3_vel} holds for every sector-labelled sorted eigenbranch $\omega_{r,\mathscr{S}}^{(0)}(\kvec)$ ($r \ge 1$, differentiable wherever $\omega_{r,\mathscr{S}}^{(0)}(\kvec) > 0$ is strictly positive and simple within $\mathscr{S}$, distinct from the globally sorted index $j$ which may exhibit kinks at inter-sector crossings; note that when $H_{n,\perp}\succeq 0$ retains a simple zero eigenvalue $\lambda = 0$ of the reduced squared-frequency problem at $\kvec=\mathbf{0}$---a defective zero eigenvalue of the first-order pencil---$\omega = \sqrt{\lambda}$ can exhibit a conical kink $\propto |\kvec|$ at $\kvec=\mathbf{0}$ while still obeying~\eqref{eq:t3_vel} everywhere). 
+
+This ceiling is asymptotically sharp: on any \emph{connected} nonempty bounded cross-section $S$ in a homogeneous sigma-model AFM without stray fields and with biaxial anisotropy $K_\perp = \diag(K_0, K_0+\epsilon)$ ($K_0,\epsilon > 0$), the Neumann zero eigenvalue $\nu_0 = 0$ is simple, so for $|\kvec|^2 > 2J_{\mathrm{AF}}/A_n$ the laterally uniform polarization $\omega_{x,0}(\kvec) = \frac{\gamma_e}{M_s}\sqrt{(2J_{\mathrm{AF}}+K_0+\epsilon)(K_0+A_n|\kvec|^2)}$ is strictly simple within the laterally uniform invariant sector, and is strictly simple in the full spectrum away from the discrete set of crossings $\{|\kvec|^2 : \epsilon(A_n|\kvec|^2 - 2J_{\mathrm{AF}}) = (2J_{\mathrm{AF}}+K_0)A_n\nu_q,\; q\ge 0\}$ (where $0 = \nu_0 < \nu_1 \le \nu_2 \le \dots$ are the Neumann Laplacian eigenvalues on $S$, with $q=0$ excluding $|\kvec|^2 = 2J_{\mathrm{AF}}/A_n$); along any sequence $|\kvec|\to\infty$ avoiding these discrete crossings, $|\nabla_{\kvec}\omega_{x,0}(\kvec)| \to c_{\mathrm{AF}}^{\max} = \frac{\gamma_e}{M_s}\sqrt{(2J_{\mathrm{AF}}+K_0+\epsilon)A_n}$ (recovering the isotropic speed $\frac{\gamma_e}{M_s}\sqrt{(2J_{\mathrm{AF}}+K_0)A_n}$ as $\epsilon\to 0^+$).
+\item \emph{(Full quadratic exchange pencil)} If instead both blocks carry positive stiffness $H_m(\kvec) = H_{m,\perp} + A_m(\xvec)|\kvec|^2 I_2$ and $H_n(\kvec) = H_{n,\perp} + A_n(\xvec)|\kvec|^2 I_2$ with positive $A_m, A_n \in L^\infty(S)$ and $H_m(\kvec), H_n(\kvec) \succ 0$, then at any $\kvec$ where the globally sorted band $\omega_j^{(0)}(\kvec)$ is simple in the full spectrum (or, for a sector-labelled branch $\omega_{r,\mathscr{S}}^{(0)}(\kvec)$ of a $\kvec$-independent invariant polarization sector $\mathscr{S}$, simple within $\mathscr{S}$, with $\omega_j^{(0)}$ replaced by $\omega_{r,\mathscr{S}}^{(0)}$),
+\[
+\left|\nabla_{\kvec}\omega_j^{(0)}(\kvec)\right| \le |\kvec|\,\omega_j^{(0)}(\kvec)\!\left(\left\|A_m^{1/2}H_m(\kvec)^{-1}A_m^{1/2}\right\| + \left\|A_n^{1/2}H_n(\kvec)^{-1}A_n^{1/2}\right\|\right),
+\]
+which grows as $O(|\kvec|)$ at large $|\kvec|$.
+\end{enumerate}
+\item \emph{(Altermagnetic band-splitting ceiling and exchange-scale cancellation)} For arbitrary inhomogeneous $\delta H(\kvec)$ with $\eta_{\mathrm{AM}}(\kvec) < 1$ and arbitrary anisotropic 3D stray fields $H_{\mathrm{dip}}(\kvec)$, every positive sorted band $j \ge 1$ obeys the unconditional two-sided enclosure
+\begin{equation}
+(1 - \eta_{\mathrm{AM}}(\kvec))\,\omega_j^{(0)}(\kvec) \le \omega_j(\kvec) \le (1 + \eta_{\mathrm{AM}}(\kvec))\,\omega_j^{(0)}(\kvec).
+\label{eq:t3_am_gen}
+\end{equation}
+Whenever the unperturbed blocks and $\delta H$ all preserve the circular chiral sectors ($[H_m,\sigma_y] = [H_n,\sigma_y] = [\delta H,\sigma_y] = 0$) and the two bare circular sectors are isospectral ($\omega_n^{(0),+} = \omega_n^{(0),-} =: \omega_n^{(0),\mathrm{sec}}$), the right- and left-handed chiral bands $\omega_{n,\pm}(\kvec)$ obey
+\begin{equation}
+(1 - \eta_{\mathrm{AM}}(\kvec))\,\omega_n^{(0),\mathrm{sec}}(\kvec) \le \omega_{n,\pm}(\kvec) \le (1 + \eta_{\mathrm{AM}}(\kvec))\,\omega_n^{(0),\mathrm{sec}}(\kvec), \qquad
+\frac{|\omega_{n,+}(\kvec) - \omega_{n,-}(\kvec)|}{\omega_{n,+}(\kvec) + \omega_{n,-}(\kvec)} \le \eta_{\mathrm{AM}}(\kvec).
+\label{eq:t3_am}
+\end{equation}
+Defining the spectral N\'eel stiffness floor $\omega_{n,\min}(\kvec) := \omega_{n,\mathrm{bare},1}(\kvec) = \lambda_{\min}(c_g^{-1/2}H_n(\kvec)c_g^{-1/2}) > 0$, whenever $\delta H(\kvec) \in \mathcal{B}(L^2(S;\C^2))$ is bounded on $L^2$,
+\begin{equation}
+|\omega_{n,+}(\kvec) - \omega_{n,-}(\kvec)| \le 2\,\frac{\omega_n^{(0),\mathrm{sec}}(\kvec)}{\sqrt{\omega_{m,\min}(\kvec)\,\omega_{n,\min}(\kvec)}}\,\left\|\delta H(\kvec)\right\|_{c_g}
+\label{eq:t3_nonenh}
+\end{equation}
+(any strict positive lower bound on $\omega_{n,\min}(\kvec)$, such as a pointwise potential floor, yields a conservative upper bound in~\eqref{eq:t3_nonenh}).
+For a fixed band index $n$, along any scaling family $J_{\mathrm{AF}} = \lambda \tilde{J}_{\mathrm{AF}} \to \infty$ ($\lambda \to \infty$) at fixed $(c_g, H_n, H_{m,0}, H_{\mathrm{dip}}, \delta H)$ with bounded $\delta H \in \mathcal{B}(L^2)$ and controlled magnetic-block contrast $\omega_{m,\max}/\omega_{m,\min}$, the large exchange factor $\sqrt{2\omega_E}$, with $\omega_E := J_{\mathrm{AF}}/c_g$, cancels between numerator and denominator of~\eqref{eq:t3_nonenh}. For uniform $\delta H = \delta a(\kvec) c_g I_2$, $|\omega_{n,+}-\omega_{n,-}| = 2|\delta a(\kvec)|$ exactly; for an abstract finite-dimensional $2\times 2$ matrix realization with non-commuting $(J_{\mathrm{AF}}, H_n, \delta H)$ and $H_{m,0} = H_n$, $H_{\mathrm{dip}} = 0$ (explicitly $c_g = I_2$, $H_n = \diag(100, 0.1)$, $J_{\mathrm{AF}} = 500\begin{pmatrix}1&0.8\\0.8&1\end{pmatrix}$, $H_m = 2J_{\mathrm{AF}} + H_n$, $\delta H = \begin{pmatrix}1/2&\sqrt{3}/2\\\sqrt{3}/2&-1/2\end{pmatrix}$ with $\|\delta H\|=1$), direct diagonalization yields $|\omega_{2,+}-\omega_{2,-}| = 2.2597 > 2\|\delta H\|_{c_g}$ (or $2.3854$ if $H_{m,0} = 0$) while strictly obeying~\eqref{eq:t3_am}--\eqref{eq:t3_nonenh}.
+\end{enumerate}
+\end{theorem}
+
+The proof stands in Appendix~\ref{app:thm3}.
+
+\section{Theorem 4: Parallel Pumping without the Rotating-Wave Approximation}
+\label{sec:thm4}
+
+\begin{theorem}[3D Certified No-RWA Floquet Subharmonic Parallel-Pumping Floor and Circular-Symmetry No-Go]
+\label{thm:suhl}
+Let $\Omega \subset \R^3$ be a bounded Lipschitz ferromagnet with equilibrium $\mvec_0 = \zhat$, measurable parameters $M_s, A_{\mathrm{ex}}, \alpha \in L^\infty(\Omega)$ ($0 < \alpha_{\min} \le \alpha \le \alpha_{\max}$), and symmetric strictly coercive static operator $\Hcal_0$ on $H^1(\Omega;\R^2)$. Decompose $\Hcal_0 = \Hcal_{\mathrm{circ}} + \Hcal_{\mathrm{ell}}$ where $\Hcal_{\mathrm{circ}} := \frac{1}{2}(\Hcal_0 - J\Hcal_0 J)$ and $\Hcal_{\mathrm{ell}} := \frac{1}{2}(\Hcal_0 + J\Hcal_0 J)$, with bounded ellipticity frequency $\omega_{\mathrm{ell}} := \|c_g^{-1/2}\Hcal_{\mathrm{ell}}c_g^{-1/2}\| < \infty$ (for any isotropic or uniaxial-along-$\zhat$ 3D ferromagnet, $\omega_{\mathrm{ell}} \le \frac{1}{2}\omega_{M,\max}$ unconditionally). Consider linearized damped LLG under harmonic single-tone parallel pumping $h_p(\xvec,t) = h_p(\xvec)\cos(\omega_p t)$ ($\omega_p > 0$, $T_p = 2\pi/\omega_p$):
+\begin{equation}
+c_g J\partial_t\mvec + \alpha c_g\partial_t\mvec + \Hcal_0\mvec + \mu_0 M_s h_p(\xvec)\cos(\omega_p t)\,\mvec = \mathbf{0}.
+\label{eq:suhl_pde}
+\end{equation}
+Define two constants, the norms of infinite tridiagonal Jacobi matrices on $\ell^2(\Z)$ (Step~5 of the proof encloses them in exact rational arithmetic):
+\begin{equation}
+\begin{aligned}
+C_{\mathrm{ell}} &:= \sup_{\|a\|_{\ell^2}=1}\sum_{n\in\Z}\frac{a_n a_{n+1}}{|n+\frac{1}{2}|\,|n+\frac{3}{2}|} \in (2.20253078,\,2.20253079) < 2.202531, \\
+C_{\mathrm{alp}} &:= \sup_{\|a\|_{\ell^2}=1}\sum_{n\in\Z}\frac{|n+1|\,a_n a_{n+1}}{|n+\frac{1}{2}|\,|n+\frac{3}{2}|} \in (0.72108478,\,0.72108479) < 0.721085.
+\end{aligned}
+\label{eq:jacobi_consts}
+\end{equation}
+Then:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \emph{(All-amplitude circular-symmetry no-go)} If $\Hcal_{\mathrm{ell}} = 0$, $\alpha(\xvec)\equiv\alpha > 0$ is constant (allowing arbitrary spatially inhomogeneous $M_s(\xvec)$), and $h_p(\xvec,t) = h_p(t)$ is spatially uniform, bounded, and $T_p$-periodic with zero time-mean ($\int_0^{T_p} h_p(t)\dd t = 0$), then every solution of~\eqref{eq:suhl_pde}, with $h_p(t)$ in place of $h_p(\xvec)\cos(\omega_p t)$, decays exponentially to zero for every finite pump amplitude $\|h_p\|_\infty \in (0,\infty)$.
+\item \emph{(Sharp ellipticity-free no-RWA subharmonic threshold for arbitrary spatial $h_p(\xvec)$)} If~\eqref{eq:suhl_pde} admits a nontrivial $T_p$-antiperiodic ($2T_p$-periodic, $\mvec(t+T_p)=-\mvec(t)$, Floquet multiplier $\mu = -1$) subharmonic Floquet solution $\mvec \in H^1_{\mathrm{loc}}(\R;L^2(\Omega))\cap L^2_{\mathrm{loc}}(\R;H^1(\Omega))$, then (strictly sharpening the total-energy Jacobi bound $\frac{2}{C_{\mathrm{ell}}}\frac{\alpha_{\min}\omega_p}{\gamma_0} > 0.90804\,\frac{\alpha_{\min}\omega_p}{\gamma_0}$ all the way to the exact RWA low-frequency plateau)
+\begin{equation}
+\|h_p\|_{L^\infty(\Omega)} > \frac{\alpha_{\min}\omega_p}{\gamma_0}.
+\label{eq:t4_ellfree}
+\end{equation}
+Furthermore, the constant $1$ in~\eqref{eq:t4_ellfree} is unconditionally sharp: on any nonempty bounded Lipschitz domain $\Omega$, there exists a sequence of admissible strictly coercive uniform-parameter realizations of~\eqref{eq:suhl_pde} admitting exact smooth nontrivial $T_p$-antiperiodic ($\mu = -1$) solutions with $\gamma_0\|h_p\|_{L^\infty(\Omega)}/(\alpha_{\min}\omega_p) \to 1^+$.
+\item \emph{(Certified 3D nonlocal no-RWA subharmonic Suhl ellipticity floor)} For spatially uniform harmonic cavity pumping $h_p(\xvec)\equiv h_p \in \R$, every nontrivial $T_p$-antiperiodic ($\mu = -1$) Floquet solution obeys (with strict inequality on the first branch by~\eqref{eq:t4_ellfree})
+\begin{equation}
+|h_p| \ge \frac{\alpha_{\min}\omega_p}{\gamma_0}\,\max\!\left(1,\;\frac{\omega_p}{C_{\mathrm{ell}}\,\omega_{\mathrm{ell}} + C_{\mathrm{alp}}\,\alpha_{\max}\,\omega_p}\right),
+\label{eq:t4_full}
+\end{equation}
+and for isotropic/uniaxial 3D ferromagnets ($\omega_{\mathrm{ell}} \le \frac{1}{2}\omega_{M,\max}$),
+\begin{equation}
+|h_p| \ge \frac{\alpha_{\min}\omega_p}{\gamma_0}\,\max\!\left(1,\;\frac{\omega_p}{\frac{1}{2}C_{\mathrm{ell}}\,\omega_{M,\max} + C_{\mathrm{alp}}\,\alpha_{\max}\,\omega_p}\right).
+\label{eq:t4_iso}
+\end{equation}
+\item \emph{(Exact RWA recovery and general periodic waveform floor)} Truncating to the primary subharmonic harmonics $n \in \{-1,0\}$ ($\pm\omega_p/2$) replaces $(C_{\mathrm{ell}}, C_{\mathrm{alp}})$ identically by $(2, 0)$ in the second branch while retaining $1$ in the first branch (now non-strict $\ge$ since higher modes are discarded), recovering the exact uniform-pump RWA floor $|h_p^{\mathrm{RWA}}| \ge \frac{\alpha_{\min}\omega_p}{\gamma_0}\max\!\left(1, \frac{\omega_p}{2\omega_{\mathrm{ell}}}\right)$ (interpreted via the $\omega_{\mathrm{ell}}\to 0^+$ limit as $+\infty$ when $\omega_{\mathrm{ell}}=0$, reflecting the absence of two-harmonic RWA subharmonic solutions at zero ellipticity; in the isotropic/uniaxial regime $\omega_{\mathrm{ell}} \le \frac{1}{2}\omega_{M,\max}$ this specializes to the Suhl--Schl\"omann floor $\frac{\alpha_{\min}\omega_p}{\gamma_0}\max(1, \omega_p/\omega_{M,\max})$). For an arbitrary bounded $T_p$-periodic waveform $h_p(\xvec,t)$ (not necessarily harmonic) in place of $h_p(\xvec)\cos(\omega_p t)$, any nontrivial $T_p$-antiperiodic solution obeys the elementary energy/Cauchy--Schwarz floor $\|h_p\|_{L^\infty(\Omega\times[0,T_p])} \ge \frac{1}{2}\alpha_{\min}\omega_p/\gamma_0$.
+\end{enumerate}
+\end{theorem}
+
+The proof stands in Appendix~\ref{app:thm4}.
+
+\begin{remark}[Scope of the two bounds]
+The first branch~\eqref{eq:t4_ellfree} ($\|h_p\|_\infty > \alpha_{\min}\omega_p/\gamma_0$) is proved unconditionally sharp across all harmonic single-tone $T_p$-antiperiodic ($\mu = -1$) solutions---matching the asymptotic uniform-mode RWA plateau $1$ even for arbitrary inhomogeneous damping and spatial pump profiles---whereas the certified Jacobi constants $(C_{\mathrm{ell}}, C_{\mathrm{alp}})$ govern the high-frequency ellipticity branch of~\eqref{eq:t4_full}--\eqref{eq:t4_iso}. Both branches apply to harmonic single-tone pumping at the degenerate subharmonic period-doubling instability ($\mu = -1$, $\omega_1 = \omega_2 = \omega_p/2$). Non-degenerate combination resonances ($\omega_1+\omega_2 = \omega_p$ with $\omega_1\neq\omega_2$, crossing the unit circle at complex-conjugate multipliers $\mu = e^{\pm i\theta} \neq -1$) and non-harmonic square-wave pumps can become unstable below the harmonic antiperiodic floor (for instance, because a unit-amplitude square wave has fundamental Fourier harmonic $4/\pi$, an orthorhombic macrospin can cross threshold near $\pi/4$ of the harmonic floor, while remaining governed by Part~4's $\frac{1}{2}\alpha_{\min}\omega_p/\gamma_0$ bound). The sequence that proves sharpness uses an orthorhombic static operator; we do not claim that the constant is sharp within the isotropic or uniaxial class of~\eqref{eq:t4_iso}.
+\end{remark}
+
+\section{Theorem 5: Magnon Polarons and Isolation of Surface Acoustic Waves}
+\label{sec:thm5}
+
+\begin{theorem}[3D Magnetoelastic Stability, Unconditional Polaron Enclosure, and SAW Isolation Dichotomy]
+\label{thm:polaron}
+Let $\Omega \subset \R^3$ (or a waveguide cross-section $S\subset\R^2$ at $k\neq 0$) be a bounded Lipschitz magnetoelastic solid with magnetic space $V_m = H^1(\Omega;\C^2)$ (symmetric $H^1$-coercive $\Hcal_{\mathrm{mag}}\succ 0$, $\Gcal_{\mathrm{mag}} = c_g\sigma_y$, stiffness floor $\omega_{\mathrm{mag},\min} := \lambda_{\min}(c_g^{-1/2}\Hcal_{\mathrm{mag}}c_g^{-1/2}) > 0$) and elastic space $V_{\mathrm{el}} = H^1_{\Gamma_D}(\Omega;\C^3)$ of displacements that vanish on the clamped part $\Gamma_D$ of the boundary, with $\mathcal{H}^2(\Gamma_D) > 0$ on every component (or free-traction $H^1(S;\C^3)$ on a waveguide cross-section $S$ at $k \neq 0$, where $ik \neq 0$ eliminates all rigid-body motions), elasticity tensor $\mathbb{C}\in L^\infty$ uniformly positive definite on symmetric strains ($\bar{\varepsilon}:\mathbb{C}:\varepsilon \ge c_0|\varepsilon|^2$ a.e.\ for some $c_0 > 0$, ensuring via Korn's inequality~\cite{ciarlet1988} strict $H^1$-coercivity $\Lcal_{\mathrm{el}}\succ 0$ of the elastic operator defined by $\langle\uvec,\Lcal_{\mathrm{el}}\uvec\rangle := \int_\Omega \bar{\varepsilon}(\uvec):\mathbb{C}:\varepsilon(\uvec)\dd x$), and measurable magnetoelastic coupling $B_2$ and mass density $\rho$ in $L^\infty$ with $0 < \rho_{\min} \le \rho \le \rho_{\max} < \infty$. Let the linearized magnetoelastic coupling sesquilinear form be $\langle\mvec,\Ccal_{\mathrm{me}}\uvec\rangle = \int_\Omega B_2(\xvec)(\overline{m}_x\gamma_{xz}(\uvec)+\overline{m}_y\gamma_{yz}(\uvec))\dd x$---where $\gamma_{xz}(\uvec) := 2\varepsilon_{xz}(\uvec) = \partial_z u_x + \partial_x u_z$ and $\gamma_{yz}(\uvec) := 2\varepsilon_{yz}(\uvec) = \partial_z u_y + \partial_y u_z$ denote engineering shear strains---with $C_{44}(\xvec)>0$ satisfying $\bar{\varepsilon}:\mathbb{C}:\varepsilon \ge C_{44}(|\gamma_{xz}|^2+|\gamma_{yz}|^2)$ pointwise, characteristic magnetoelastic frequency $\omega_{\mathrm{me}}(\xvec) := \gamma_e B_2(\xvec)^2/(M_s(\xvec)C_{44}(\xvec))$, and dimensionless Schur norm
+\begin{equation}
+\eta_{\mathrm{me}} := \left\|\Hcal_{\mathrm{mag}}^{-1/2}\,\Ccal_{\mathrm{me}}\,\Lcal_{\mathrm{el}}^{-1/2}\right\|_{L^2(\Omega;\C^3)\to L^2(\Omega;\C^2)}.
+\label{eq:eta_me}
+\end{equation}
+Then:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \emph{(Static magnetoelastic stability)} The static free energy $E_{\mathrm{tot}}[\mvec,\uvec] = \frac{1}{2}\langle\mvec,\Hcal_{\mathrm{mag}}\mvec\rangle + \frac{1}{2}\langle\uvec,\Lcal_{\mathrm{el}}\uvec\rangle + \mathrm{Re}\langle\mvec,\Ccal_{\mathrm{me}}\uvec\rangle$ is strictly coercive on $V_m\times V_{\mathrm{el}}$ if and only if $\eta_{\mathrm{me}} < 1$, and universally
+\begin{equation}
+\eta_{\mathrm{me}}^2 \le \frac{\esssup_{\xvec\in\Omega}\omega_{\mathrm{me}}(\xvec)}{\omega_{\mathrm{mag},\min}}.
+\label{eq:t5_stab}
+\end{equation}
+\item \emph{(All-mode magnon--polaron enclosure and unconditional crossing ceiling)} Under $\eta_{\mathrm{me}} < 1$, let $0 < \omega_1^{\mathrm{mag}} \le \dots$ and $0 < \omega_1^{\mathrm{ph}} \le \dots$ be the bare magnon and phonon frequencies (the positive eigenvalues $\omega$ of $\Hcal_{\mathrm{mag}}\mvec=\omega\Gcal_{\mathrm{mag}}\mvec$ and of $\Lcal_{\mathrm{el}}\uvec=\omega^2\rho\uvec$) and $0 < \Omega_1 \le \Omega_2 \le \dots$ the coupled lossless eigenfrequencies. For every $n \ge 1$,
+\begin{equation}
+\Omega_n^{\min}(\eta_{\mathrm{me}}) \le \Omega_n \le \Omega_n^{\max}(\eta_{\mathrm{me}}),
+\label{eq:t5_enclosure}
+\end{equation}
+where $\Omega_n^{\min}(\eta_{\mathrm{me}})$ (resp.\ $\Omega_n^{\max}(\eta_{\mathrm{me}})$) is the $n$-th smallest element of $\{(1-\eta_{\mathrm{me}})\omega_j^{\mathrm{mag}}\}\cup\{\sqrt{1-\eta_{\mathrm{me}}}\,\omega_k^{\mathrm{ph}}\}$ (resp.\ $+\eta_{\mathrm{me}}$). In particular, at any degenerate crossing $\omega_j^{\mathrm{mag}} = \omega_k^{\mathrm{ph}} = \omega_0$ of arbitrary multiplicity $d \ge 2$ occupying sorted indices $m, \dots, m+d-1$ of the combined bare spectrum, the hybridized branches satisfy $\Omega_m \ge (1-\eta_{\mathrm{me}})\omega_0$ and $\Omega_{m+d-1} \le (1+\eta_{\mathrm{me}})\omega_0$ unconditionally (requiring no spectral-isolation assumption), giving
+\begin{equation}
+\Delta\omega_{\mathrm{MP}} := \Omega_{m+1} - \Omega_m \le \Omega_{m+d-1} - \Omega_m \le 2\eta_{\mathrm{me}}\,\omega_0 \le 2\omega_0\sqrt{\frac{\esssup\omega_{\mathrm{me}}}{\omega_{\mathrm{mag},\min}}},
+\label{eq:t5_gap}
+\end{equation}
+of which Kittel's~\cite{kittel1958,kamra2014} circularly polarized uniform-crystal secular equation $(1-x)^2(1+x)=\eta_{\mathrm{me}}^2$ ($x=\omega/\omega_0$) yields the leading weak-coupling co-rotating circular-sector splitting $\sqrt{2\omega_0\omega_{\mathrm{me}}}(1+\frac{5}{64}\eta_{\mathrm{me}}^2+O(\eta_{\mathrm{me}}^4))$, attaining $1/\sqrt{2} \approx 70.7\%$ of the cluster-span ceiling $2\eta_{\mathrm{me}}\omega_0$ as $\eta_{\mathrm{me}}\to 0$ (when both transverse shear polarizations are retained in a threefold crossing, the counter-rotating mode lies inside the cluster span, making the adjacent sorted gap $\Omega_{m+1}-\Omega_m$ smaller), whereas a linearly polarized single-component shear wave attains $\omega_0(\sqrt{1+\eta_{\mathrm{me}}} - \sqrt{1-\eta_{\mathrm{me}}}) = \eta_{\mathrm{me}}\omega_0 + O(\eta_{\mathrm{me}}^3)$.
+\item \emph{(Nonreciprocal SAW peak attenuation and isolation dichotomy)} On a passive reciprocal elastic substrate carrying equal bare SAW energy flux $P_{\mathrm{SAW}} > 0$ for $\pm k$ at frequency $\omega > 0$, consider the standard weak-backaction (prescribed-SAW-drive) regime where the Rayleigh wave drives a damped 3D magnetic film ($\alpha(\xvec) \ge \alpha_{\min} > 0$) via linearized magnetoelastic force density $\fvec_{\mathrm{me}}(\pm k) = -\Ccal_{\mathrm{me}}\uvec_{\mathrm{SAW}}(\pm k) \in L^2(S;\C^2)$, where $\uvec_{\mathrm{SAW}}$ is the prescribed displacement of the wave. With retarded susceptibility $\chi(\omega,\pm k) := (\Hcal_{\mathrm{mag}}(\pm k) - \omega\Gcal_{\mathrm{mag}} - i\omega\alpha c_g)^{-1}$, the spatial amplitude attenuation coefficient $\alpha_{\mathrm{SAW}}(\pm k) := P_{\mathrm{abs}}(\pm k)/(2P_{\mathrm{SAW}}) \ge 0$, where $P_{\mathrm{abs}}(\pm k)$ is the power that the film absorbs per unit length, obeys:
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=1pt]
+\item \emph{(Peak attenuation ceiling)}
+\begin{equation}
+\begin{aligned}
+\alpha_{\mathrm{SAW}}(\pm k) &= \frac{\omega}{4 P_{\mathrm{SAW}}}\left\langle\fvec_{\mathrm{me}}(\pm k),\;\chi^\dagger(\omega\alpha c_g)\chi\,\fvec_{\mathrm{me}}(\pm k)\right\rangle \\
+&\le \frac{1}{4\alpha_{\min} P_{\mathrm{SAW}}}\int_S\frac{|\fvec_{\mathrm{me}}(\rvec_\perp,\pm k)|^2}{c_g(\rvec_\perp)}\dd^2 r_\perp.
+\end{aligned}
+\label{eq:t5_saw}
+\end{equation}
+\item \emph{(Finite-damping floor and unified $\Theta(\alpha^{-2})$ isolation dichotomy)} For any $\alpha_{\min} > 0$ and $\fvec_{\mathrm{me}}(\pm k) \neq \mathbf{0}$, $\mathrm{Im}\,\chi(\omega,\pm k)$ has a strictly positive quadratic form ($\langle\fvec, (\mathrm{Im}\,\chi)\fvec\rangle > 0$ for every $\fvec \neq \mathbf{0}$, though in infinite dimensions not uniformly bounded below over unit drives), so complete isolation ($\alpha_{\mathrm{SAW}}(-k)/\alpha_{\mathrm{SAW}}(+k)=0$) is impossible at finite damping. Scaling $\alpha(\xvec) = \varepsilon\tilde{\alpha}(\xvec)$ ($0 < \tilde{\alpha}_{\min} \le \tilde{\alpha} \le \tilde{\alpha}_{\max}$, $\varepsilon \to 0^+$) at any $+k$ magnon resonance $\omega_* = \omega_n(+k)$ (arbitrary multiplicity $d \ge 1$) with $\fvec_{\mathrm{me}}(+k) \not\perp \ker(\Hcal_{\mathrm{mag}}(+k) - \omega_*\Gcal_{\mathrm{mag}})$ and $\fvec_{\mathrm{me}}(-k) \neq \mathbf{0}$, the isolation ratio $\alpha_{\mathrm{SAW}}(+k)/\alpha_{\mathrm{SAW}}(-k)$ diverges as $\Theta(\varepsilon^{-2})$ if and only if
+\begin{equation}
+\fvec_{\mathrm{me}}(-k) \perp \ker\!\left(\Hcal_{\mathrm{mag}}(-k) - \omega_*\Gcal_{\mathrm{mag}}\right) \qquad \text{in } L^2(S;\C^2),
+\label{eq:t5_iso_cond}
+\end{equation}
+which holds either via (i) frequency nonreciprocity ($\ker(\Hcal_{\mathrm{mag}}(-k)-\omega_*\Gcal_{\mathrm{mag}}) = \{\mathbf{0}\}$, Theorem~\ref{thm:nonreciprocity}, with no accidental higher-band crossing at $\omega_*$) or (ii) reverse-drive orthogonality ($\omega_*$ is also a $-k$ resonance, but the reversed SAW drive $\fvec_{\mathrm{me}}(-k)$ is $L^2$-orthogonal to its entire resonant eigenspace via polarization/helicity matching or spatial selection rules).
+\end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+The proof stands in Appendix~\ref{app:thm5}.
+
+\section{Numerical Solutions and Published Parameters}
+\label{sec:numerics}
+
+We solve the equations of all five theorems numerically, in double precision, to see how tight the bounds are away from one-dimensional geometries. For Theorem~\ref{thm:nonreciprocity} we discretize two-dimensional cross-sections of waveguides, for Theorem~\ref{thm:sse} three-dimensional bodies, and for Theorems~\ref{thm:afm} and~\ref{thm:suhl} and the magnon--polaron part of Theorem~\ref{thm:polaron} inhomogeneous profiles across the thickness of a film. The SAW part of Theorem~\ref{thm:polaron} is illustrated with a $2\times2$ macrospin model. We also insert published experimental and calculated parameters. Every bound holds in every computation reported here, with one exception that is a discretization error: on a coarse grid of $20^3$ cells the thick slab overshoots the slab ceiling of Theorem~\ref{thm:sse}, and on the finer grids it does not (Table~\ref{tab:refine}).
+
+The proofs of Theorems~\ref{thm:afm}--\ref{thm:polaron} rely only on Rellich--Kondrachov compactness and symmetric form coercivity. They therefore carry over verbatim to thickness intervals $(0,h)$ and to Bloch sectors of fixed wavevector, which are discretized here. In particular, for the complex Hermitian Damon--Eshbach operator $\Hcal_0(k)$ at fixed $k$, which obeys $\overline{\Hcal_0(k)} = \Hcal_0(-k)$, Theorem~\ref{thm:suhl} applies to the corresponding real $x$-periodic Bloch fields $\mvec(x,z,t) = \mathrm{Re}(\uvec(z,t)e^{ikx})$ on $[0, 2\pi/k]\times(0,h)$.
+
+\subsection{Theorem 1: waveguides and light-scattering parameters}
+\label{sec:num_nr}
+
+We discretize the linearized dipole--exchange--DMI pencil~\eqref{eq:krein_pencil} on $24\times 16$ grids of two-dimensional cross-sections with $244$ to $384$ active cells, at $kL_z \in \{0.25, 0.5, 1.0, 2.0, 3.5, 5.0\}$, where $L_z$ is the thickness. This gives $42$ combinations of geometry and wavevector and $14{,}124$ positive bands. Exchange at interfaces uses harmonic means. The magnetostatic kernel is a discrete Fourier kernel with $8\times$ padding ($192\times 128$ grid). For $4\times$, $8\times$, and $16\times$ padding at $kL_z = 0.25$, $\|K_k\|$ converges as $0.05249 \to 0.05459 \to 0.05498$, while the uniform-mode average $N_{xx}$ of the demagnetizing kernel shifts as $0.08149 \to 0.04468 \to 0.03894$. This truncation changes the tabulated $\eta_{\mathrm{NR}}$ at low $k$ by a few percent, and the inequalities of the theorem hold on the discrete operator at every padding.
+
+The local stiffness fields (bias and anisotropy) are prescribed directly, without solving for the static demagnetizing field of the finite cross-section. The uniform Damon--Eshbach equilibrium $\mvec_0 \equiv +\yhat$ with free exchange boundary conditions is an assumption, because interfacial DMI changes the natural edge conditions of a waveguide of finite width unless edge pinning or a bias field compensates for it~\cite{rohart2013}. Table~\ref{tab:suite1} lists the seven families of waveguides; the asymmetric bilayer is modeled on Ref.~\cite{negrete2026}.
+
+\begin{table}[htbp]
+\centering
+\caption{Theorem~\ref{thm:nonreciprocity} on seven families of waveguide cross-sections, each at six wavevectors ($14{,}124$ positive bands in total). The bound holds for every band. Tightness is the largest value over $k$ and $n$ of $\frac{|\omega_n(+k)-\omega_n(-k)|}{\omega_n(+k)+\omega_n(-k)}/\eta_{\mathrm{NR}}(k)$; here $\Delta\omega_n = \omega_n(+k)-\omega_n(-k)$ and $\omega_n^\pm = \omega_n(\pm k)$.}
+\label{tab:suite1}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Cross-section & Active cells & $\max \|K_k\|$ & $\max\eta_{\mathrm{NR}}$ & $\max\frac{|\Delta\omega_n|}{\omega_n^++\omega_n^-}$ & Tightness \\
+\midrule
+Mirror-symmetric control & 384 & 0.4288 & 0.3189 & $3.3\times 10^{-15}$ & $3.0\times 10^{-14}$ \\
+Rectangular slab with uniform DMI & 384 & 0.4288 & 0.2773 & 0.2201 & 88.7\% \\
+Asymmetric bilayer (as in Ref.~\cite{negrete2026}) & 384 & 0.4288 & 0.2867 & 0.0341 & 11.9\% \\
+L-shaped waveguide & 296 & 0.4112 & 0.3103 & 0.0080 & 2.7\% \\
+Trapezoidal prism with interfacial DMI & 278 & 0.4168 & 0.3560 & 0.1546 & 43.4\% \\
+Eccentric core--shell nanowire & 244 & 0.4075 & 0.2951 & 0.0095 & 5.8\% \\
+Crossed-anisotropy bilayer & 384 & 0.4288 & 0.2993 & 0.0598 & 20.0\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig1_nonreciprocity.pdf}
+\caption{Theorem~\ref{thm:nonreciprocity} on waveguide cross-sections. (a)~Largest relative nonreciprocity over all bands against the norm $\eta_{\mathrm{NR}}(k)$, for the six asymmetric families of Table~\ref{tab:suite1}. The slab with uniform DMI reaches $88.7\%$ of the ceiling~\eqref{eq:t1_ceiling}. The mirror-symmetric control is left out, because it lies at or below $3.3\times 10^{-15}$. (b)~The norm $\|K_k\|$ of the odd dipolar cross-block for four cross-sections. It stays below the strip bound $\min(1/2, |k|L_z/2)$ of~\eqref{eq:t1_strip} (dashed); the largest value is $0.4288$.}
+\label{fig:thm1}
+\end{figure}
+
+Every band satisfies~\eqref{eq:t1_enclosure}--\eqref{eq:t1_strip} (Table~\ref{tab:suite1} and Fig.~\ref{fig:thm1}). The mirror-symmetric control vanishes to machine precision ($\max|\Delta\omega_n| = 6.04\times 10^{-14}$). The slab with uniform DMI reproduces the exact signed shift~\eqref{eq:t1_dmi_exact} to $2.73\times 10^{-13}$ and reaches $88.7\%$ of the ceiling~\eqref{eq:t1_ceiling}.
+
+Published interfacial-DMI parameters show the size of the shift~\eqref{eq:t1_dmi_exact}:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item For $\mathrm{Pt}(4\,\mathrm{nm})/\mathrm{Co}(1.6\,\mathrm{nm})/\mathrm{Ni}(1.6\,\mathrm{nm})$~\cite{di2015}, with $M_s = 1160\,\mathrm{kA/m}$, $\gamma_e = 194\,\mathrm{rad\cdot GHz/T}$, $D = 0.44\,\mathrm{mJ/m}^2$, and $k = 17.3\,\mu\mathrm{m}^{-1}$ (light incidence at $\theta = 45^\circ$, $\mu_0 H_0 = 97\,\mathrm{mT}$), it gives $|\Delta f_{\mathrm{DMI}}| = 0.810\,\mathrm{GHz}$.
+\item For $\mathrm{Co}_{40}\mathrm{Fe}_{40}\mathrm{B}_{20}(2\,\mathrm{nm})/\mathrm{Pt}$ with saturated DMI~\cite{tacchi2017}, with $\mu_0 M_s = 1.55\,\mathrm{T}$, $\gamma_e = 187\,\mathrm{rad\cdot GHz/T}$, $D_{\mathrm{sat}} = 0.45\,\mathrm{mJ/m}^2$, and $k_{\max} = 20.44\,\mu\mathrm{m}^{-1}$, it gives $0.888\,\mathrm{GHz}$.
+\item For $\mathrm{CoFeB}(2\,\mathrm{nm})/\mathrm{Pt}$ with the DMI extracted from SAW measurements~\cite{kuss2020}, $|D_{\mathrm{eff}}| = 0.424\,\mathrm{mJ/m}^2$, at a representative $k = 12.0\,\mu\mathrm{m}^{-1}$ and with $\mu_0 M_s$ and $\gamma_e$ taken from Ref.~\cite{tacchi2017}, it gives $0.491\,\mathrm{GHz}$.
+\end{itemize}
+In dipolar--exchange multilayers without DMI, for example $\mathrm{CoFeB}(25\,\mathrm{nm})/\mathrm{NiFe}(25\,\mathrm{nm})$ and graded $60\,\mathrm{nm}$ NiFe~\cite{negrete2026}, Theorem~\ref{thm:nonreciprocity} limits the relative asymmetry by $\eta_{\mathrm{NR}}(k) < 1$ and leaves room for exchange-amplified absolute shifts.
+
+\subsection{Theorem 2: slabs, contacts, and cavities}
+\label{sec:num_sse}
+
+\paragraph{Geometries} We solve the adjoint problem~\eqref{eq:yukawa_adj} and the coupled system~\eqref{eq:cbd_pde} with finite volumes on a unit cube with $40^3 = 64{,}000$ cells, for seven geometries and five Biot numbers $\Bi \in \{0.5, 1, 5, 20, 100\}$. The hot contact is the face $x=0$. The three planar slabs have $d/\lambda_m = 0.5$, $2$, and $4$; the other geometries have $\lambda_m = 0.5$.
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \emph{Disk contact}: the cold contact and the heavy metal both cover the disk of radius $0.18$ at the center of the face $x=1$.
+\item \emph{Baffled cavity}: a wall at $0.68 \le x \le 0.78$ leaves only a central neck of radius $0.18$ in front of the detector, which covers the face $x=1$.
+\item \emph{Rectangular void}: the block $0.15 < x < 0.85$, $\sin(2\pi y) > 0.45$, $\sin(2\pi z) > 0.45$ is removed ($28\times 14\times 14$ cells); the detector covers the face $x=1$.
+\item \emph{Lateral detector}: on the face $x=1$, the cold contact covers $y\le0.5$ and the heavy metal covers $y\ge0.5$.
+\end{itemize}
+
+\paragraph{Consistency} For each of the $35$ cases we solve two coupled problems, one with unit thermal drive and one with unit spin bias, at $z_m T_0 = 0.25$, and obtain the full terminal response $(Y_s^{\mathrm{cpl}}, \Lambda_{sT}, K_{\mathrm{sc}})$ of Step~2 in Appendix~\ref{app:thm2}. The discrete reciprocity~\eqref{eq:t2_recip} holds to a relative error of $1.6\times 10^{-11}$, the Onsager symmetry of the terminal response to $9.3\times 10^{-12}$, and heat conservation $|Q_H - Q_C|/Q_H$ to $7.3\times 10^{-11}$, where $Q_H$ and $Q_C$ are the heat currents through the hot and the cold contact. In every case $Y_s^{\mathrm{cpl}} \le Y_{\mathrm{spin}}$, and the figure of merit $Z_s^{\mathrm{eff}} T_0 = T_0 (I_s^{\mathrm{sc}})^2/(Y_s^{\mathrm{cpl}} Q_{\mathrm{sc}} - T_0 (I_s^{\mathrm{sc}})^2)$ at $\Delta T = 1$ obeys~\eqref{eq:t2_eff} (Table~\ref{tab:suite2} and Fig.~\ref{fig:thm2}(b)).
+
+\begin{table}[htbp]
+\centering
+\caption{Theorem~\ref{thm:sse} on seven geometries ($40^3$ cells, $z_m T_0 = 0.25$). Columns 2 to 5 are at $\Bi = 100$, where the slab ceiling $\Xi_{\mathrm{1D}}^{\max} = \frac{1}{2}\frac{100}{101}$ is $0.49505$; this ceiling is for a detector on one entire face. The last column is the ratio $(I_s^{\mathrm{sc}}/Q)/(L_{mT}/\kappa)$ for decoupled heat ($z_mT_0\to0$) at $\Bi = 0.5$, where the ceiling for homogeneous slabs is $\frac{0.5}{1.5} = 0.33333$. Bold values pass the slab ceiling.}
+\label{tab:suite2}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Geometry & $\Xi$ & $\Xi/\Xi_{\mathrm{1D}}^{\max}$ & $Z_s^{\mathrm{eff}} T_0$ & Ceiling $z_m T_0\,\Xi$ & Current-to-heat ratio \\
+\midrule
+Planar slab, $d/\lambda_m = 0.5$ & 0.0742 & $0.150$ & 0.0137 & 0.0186 & 0.0588 \\
+Planar slab, $d/\lambda_m = 2.0$ & 0.4229 & $0.854$ & 0.0636 & 0.1057 & 0.2508 \\
+Planar slab, $d/\lambda_m = 4.0$ & 0.4936 & $0.997$ & 0.0502 & 0.1234 & 0.3215 \\
+Disk contact & \textbf{0.7287} & \textbf{1.472} & 0.1329 & 0.1822 & 0.1071 \\
+Baffled cavity & 0.2831 & $0.572$ & 0.0469 & 0.0708 & \textbf{0.4330} \\
+Rectangular void & 0.4095 & $0.827$ & 0.0622 & 0.1024 & 0.2647 \\
+Lateral detector & \textbf{0.5460} & \textbf{1.103} & 0.0114 & 0.1365 & 0.0684 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Three-dimensional shapes pass the slab ceiling} All planar slabs stay below $\frac{1}{2}\Bi/(1+\Bi)$. At $\Bi=100$ the disk contact reaches $\Xi = 0.7287$, which is $1.472$ times the slab ceiling and lies below the best hemispherical value $0.8682$ from~\eqref{eq:t2_3d}. The lateral detector reaches $0.5460$, or $1.103$ times the slab ceiling. The baffled cavity does not pass the ceiling for $\Xi$, but it passes the slab ceiling for the ratio of spin current to heat current: at $\Bi=0.5$ it reaches $0.4330$ against $0.3333$, a factor of $1.299$. The cavity funnels the flux and thereby raises $\psi$ on $\Gamma_C$, and it still obeys~\eqref{eq:t2_sc_bound}. The computed figure of merit of the disk, $Z_s^{\mathrm{eff}}T_0 = 0.1329$, even exceeds $0.25\times0.49505 = 0.1238$, the proved ceiling for every homogeneous slab with a full-face detector at this Biot number. The results for the disk, the lateral detector, and the cavity are numerical; what is proved is the statement for hemispherical shells.
+
+\paragraph{Grid refinement} Table~\ref{tab:refine} repeats the thick slab, the low-$\Bi$ disk, and all eight cases above a slab ceiling on three grids. All eight remain above it on the finest grid. For the thick slab the $20^3$ grid overshoots the ceiling by $0.45\%$ at $\Bi=100$, and it overshoots at all five Biot numbers, because of its $O(h^2)$ truncation error. The two finer grids lie below the ceiling and decrease toward the exact value $0.4924$. For the disk at $\Bi=100$ the step from $40^3$ to $60^3$ ($0.95\%$) is larger than the step from $20^3$ to $40^3$ ($0.60\%$). The circular edge is approximated by cubes, so these grids are not yet in the asymptotic regime, but all of them lie more than $45\%$ above the slab ceiling. The cavity shows a small non-monotonic change for the same reason.
+
+\begin{table}[htbp]
+\centering
+\caption{Grid refinement for Theorem~\ref{thm:sse}. The upper part lists $\Xi$, the lower part the current-to-heat ratio $(I_s^{\mathrm{sc}}/Q)/(L_{mT}/\kappa)$ for decoupled heat. The last column compares the $60^3$ value with the slab ceiling.}
+\label{tab:refine}
+\footnotesize
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Geometry & $\Bi$ & $20^3$ & $40^3$ & $60^3$ & Slab ceiling & Difference \\
+\midrule
+Planar slab, $d/\lambda_m=4$ & 100 & 0.4973 & 0.4936 & 0.4929 & 0.4950 & $-0.4\%$ \\
+Disk contact & 0.5 & 0.1000 & 0.0955 & 0.0952 & 0.1667 & $-42.9\%$ \\
+Disk contact & 5 & 0.4537 & 0.4427 & 0.4397 & 0.4167 & $+5.5\%$ \\
+Disk contact & 20 & 0.6464 & 0.6374 & 0.6314 & 0.4762 & $+32.6\%$ \\
+Disk contact & 100 & 0.7331 & 0.7287 & 0.7218 & 0.4950 & $+45.8\%$ \\
+Lateral detector & 5 & 0.4361 & 0.4324 & 0.4315 & 0.4167 & $+3.6\%$ \\
+Lateral detector & 20 & 0.5199 & 0.5150 & 0.5136 & 0.4762 & $+7.8\%$ \\
+Lateral detector & 100 & 0.5506 & 0.5460 & 0.5445 & 0.4950 & $+10.0\%$ \\
+\midrule
+Baffled cavity & 0.5 & 0.4415 & 0.4330 & 0.4348 & 0.3333 & $+30.5\%$ \\
+Baffled cavity & 1 & 0.5934 & 0.5873 & 0.5884 & 0.5000 & $+17.7\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{YIG/Pt at room temperature} We use the transport parameters fitted in~\cite{cornelissen2015,cornelissen2016} for a $210\,\mathrm{nm}$ YIG film (their geometry~B): $\lambda_m = 9.4\,\mu\mathrm{m}$, $\sigma_m = 5\times 10^5\,\mathrm{S/m}$, bare spin-mixing conductance $g_e^{\uparrow\downarrow} = 1.6\times 10^{14}\,\mathrm{S/m}^2$, and the longitudinal magnon-transfer conductance $g_s = 0.06\,g_e^{\uparrow\downarrow} = 9.6\times 10^{12}\,\mathrm{S/m}^2$, which enters the Robin condition~\cite{cornelissen2016}. They give $\Bi = g_s\lambda_m/\sigma_m = 180.48$. Theorem~\ref{thm:sse} then keeps every homogeneous planar slab with a full-face detector below $\Xi_{\mathrm{1D}} < 0.49725$ (exact supremum $0.49724488$). A hemispherical Pt contact on bulk YIG has its largest value $\Xi_{\mathrm{3D}}(R_*; 180.48) = 0.9001$ at the radius $R_* = 2\lambda_m/(\sqrt{1+2\Bi}-1) = 1043.0\,\mathrm{nm}$, about $1.8$ times the slab ceiling. The maximum is flat: the leading approximation $\sqrt{2/\Bi}\,\lambda_m = 989.5\,\mathrm{nm}$ gives $0.9000$, and the radius $\lambda_m/\sqrt{\Bi} = 699.7\,\mathrm{nm}$ gives $0.8939$.
+
+As a second illustration, take the epitaxial $(100)$ YIG($20$--$300\,\mathrm{nm}$)/Pt($8.5\,\mathrm{nm}$) thickness series of Kehlberger et al.~\cite{kehlberger2015}, with a thermal magnon length of about $100\,\mathrm{nm}$ and with $\sigma_m$ and $g_s$ transferred from~\cite{cornelissen2016}. Then $\Bi = 1.92$, and $\Xi_{\mathrm{1D}}$ rises monotonically from $0.0119$ at $20\,\mathrm{nm}$ to $0.320$ at $300\,\mathrm{nm}$. It saturates below $\frac{1}{2}\frac{1.92}{2.92} = 0.3288$.
+
+\subsection{Theorem 3: stray fields and altermagnetic splitting}
+\label{sec:num_afm}
+
+We solve the four-component two-sublattice pencil~\eqref{eq:afm_pencil} on $N_z = 48$ layers across the film thickness, in the nonlinear-sigma-model regime. There $H_m$ is bounded on $L^2$, with spatially modulated $J_{\mathrm{AF}}(z)$ and anisotropy $K_\perp(z)$, and $H_n(\kvec) = K_\perp(z) - \partial_z(A_n(z)\partial_z) + A_n(z)|\kvec|^2$ carries all exchange stiffness. For the equilibrium $\mvec_A^{(0)}=+\zhat$, $\mvec_B^{(0)}=-\zhat$, the dipolar field of a layered film acts through $N_\perp(\kvec) = N_\parallel(|\kvec|)\hat{\kvec}\hat{\kvec}^T$, that is, $\diag(N_{xx}, 0)$ at $k_y = 0$, and only in $H_m$. We use $12$ configurations with $\omega_E/\omega_A \in \{20, 100, 500, 2000\}$, where $\omega_A$ is the anisotropy frequency.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig3_afm_altermagnet.pdf}
+\caption{Theorem~\ref{thm:afm} on inhomogeneous films with $48$ layers. (a)~Largest relative frequency shift caused by the dipolar field, at $k_x = 4.0$, $k_y = 0$, and $\omega_{M,\max} = 2.5$, against $\omega_E/\omega_A$. It falls like $\omega_M/\omega_E$ and reaches $62.7\%$ of the bound~\eqref{eq:t3_stray}. (b)~Largest splitting $|\omega_{n,+}-\omega_{n,-}|$ of the chiral bands for $d$-wave and $g$-wave altermagnets with asymmetric profiles. It does not grow when $\omega_E/\omega_A$ increases by a factor of $100$, in agreement with~\eqref{eq:t3_nonenh}.}
+\label{fig:thm3}
+\end{figure}
+
+\paragraph{Stray fields and group velocity} With $\omega_{M,\max} = 2.5$ (the two-sublattice dipolar coefficient is $2\omega_{M,\max} = 5.0$), the relative shift at $k_x = 4.0$, $k_y = 0$ falls from $4.66\times 10^{-2}$ at $\omega_E/\omega_A = 20$, which is $61.9\%$ of the bound, to $4.90\times 10^{-4}$ at $\omega_E/\omega_A = 2000$, which is $62.7\%$ of the bound $\sqrt{1+\omega_{M,\max}/\omega_{E,\min}} - 1 = 7.81\times 10^{-4}$ (Fig.~\ref{fig:thm3}(a)). For the group velocity we switch off the dipolar field, because $N_\perp(\kvec)$ depends on $\kvec$ and Theorem~\ref{thm:afm}(2a) assumes that $H_m$ does not. Up to $k_x = 4.0$ the largest group velocity is $58.23$, below the ceiling $72.66$ from~\eqref{eq:t3_vel}.
+
+\paragraph{Altermagnetic splitting} For the chiral bands ($[H_m,\sigma_y]=[H_n,\sigma_y]=[\delta H,\sigma_y]=0$) we use profiles $J_{\mathrm{AF}}, K_\perp, A_n, \delta H$ without the symmetry $z\mapsto 1-z$. The splitting has either an angular $d$-wave dependence $k_x k_y$, with $\|\delta H\|_{c_g} = 3.24$, or a $g$-wave dependence $k_z k_x(k_x^2 - 3k_y^2)$, even under inversion, at fixed $k_z = 1$, with $\|\delta H\|_{c_g} = 3.83$. Over a $100$-fold increase of $\omega_E/\omega_A$ the largest splitting converges without growing (Fig.~\ref{fig:thm3}(b)):
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item $d$-wave: $5.493 \to 5.455 \to 5.447 \to 5.446$, which is $99.0\%$ to $99.1\%$ of the relative ceiling~\eqref{eq:t3_am} and $0.714$ to $0.716$ of the absolute ceiling~\eqref{eq:t3_nonenh};
+\item $g$-wave: $6.503 \to 6.459 \to 6.449 \to 6.447$, which is $99.1\%$ of~\eqref{eq:t3_am} and $0.714$ to $0.7165$ of~\eqref{eq:t3_nonenh}.
+\end{itemize}
+Here $\omega_{n,\min} = \lambda_{\min}(c_g^{-1/2}H_n c_g^{-1/2})$ is computed exactly. The general four-component enclosure~\eqref{eq:t3_am_gen} also holds in every computation with an anisotropic dipolar field ($\omega_{M,\max} = 1.0$).
+
+\paragraph{Published parameters} Collinear antiferromagnets show the exchange-enhanced gaps at $\delta H = 0$: NiO ($T_N = 523\,\mathrm{K}$, $J_2 = 19.01\,\mathrm{meV}$) has a gap of $1.0\,\mathrm{THz} \approx 4.14\,\mathrm{meV}$~\cite{hutchings1972,kampfrath2011}, and $\mathrm{MnF}_2$ ($T_N = 67.3\,\mathrm{K}$) one of $0.26\,\mathrm{THz} \approx 1.08\,\mathrm{meV}$~\cite{low1964}. We treat $\mathrm{MnF}_2$ in the approximation without splitting; recent work with polarized neutrons~\cite{faure2025} separates a resolved, mostly dipolar splitting from a much smaller altermagnetic contribution that is inferred from chirality.
+
+In the $g$-wave altermagnet $\alpha$-MnTe ($T_N = 307\,\mathrm{K}$, $J_1 = 3.99\,\mathrm{meV}$, bandwidth about $36\,\mathrm{meV}$), neutron scattering finds a chiral splitting of about $2\,\mathrm{meV}$ near $E = 33.5\,\mathrm{meV}$~\cite{liu2024}. This is $|\Delta E|/(2E) \approx 0.030$, or $5.6\%$ of the bandwidth. For $\alpha$-$\mathrm{Fe}_2\mathrm{O}_3$ ($T_N = 955\,\mathrm{K}$, bandwidth about $100\,\mathrm{meV}$), four-sublattice spin-wave theory based on density functional theory~\cite{hoyer2025} predicts about $2\,\mathrm{meV}$, that is, $|\Delta E|/(2E) \approx 0.017$ near $60\,\mathrm{meV}$, or $2.0\%$ of the bandwidth. Its altermagnetic 13th-neighbor exchange parameter is $\Delta = 0.148\,\mathrm{meV}$, distinct from the isotropic $J_{13} = 0.143\,\mathrm{meV}$, and its easy-axis single-ion anisotropy is $|d_2| = 5.49\times 10^{-5}\,\mathrm{meV}$ (Tables~I and~III of Ref.~\cite{hoyer2025}). These values show the size of the splitting; they do not test how it scales with $\omega_E$.
+
+\subsection{Theorem 4: pumping thresholds without the rotating-wave approximation}
+\label{sec:num_suhl}
+
+\paragraph{Floquet computations} We integrate the full $32\times 32$ damped dipolar--exchange equation of a film in the Damon--Eshbach geometry over one pump period, with $640$ steps of a fourth-order Runge--Kutta method and without any truncation of harmonics. The dipolar operator is complete and includes the off-diagonal Hermitian block $P_{zx} = +i\omega_M K_k$ ($\|K_k\| = 0.1308$ at $k = 0.5$). There are $12$ configurations with uniform $M_s$ and exchange stiffness $A_{\mathrm{ex}} = 0.03$: seven with uniform damping, up to $\alpha = 0.08$; four with a damping profile $\alpha(z)$ that is symmetric in $z$ and $3$ to $10$ times larger at the interfaces; and one circularly symmetric control. The control stays stable at large amplitude, with spectral radius $0.9382$ of the monodromy matrix at $h_p = 5\,\omega_M/\gamma_0$, as Theorem~\ref{thm:suhl}(1) says.
+
+The thresholds of the other $11$ films are found by doubling the amplitude and then bisecting, and all of them cross at $\mu = -1$. The residual is $\max|1+\mu| = 1.06\times 10^{-10}$ with $640$ and with $1280$ steps, and the two resolutions differ by at most $7.66\times 10^{-12}$ in $\mu$. This search does not exclude an earlier interval of instability that the doubling steps could have jumped over. All $11$ thresholds lie above the floor~\eqref{eq:t4_iso}. The smallest ratio of threshold to floor is $1.972$; it lies between $1.97$ and $2.34$ for uniform damping and between $4.36$ and $12.90$ for inhomogeneous damping (Fig.~\ref{fig:thm45}(a)).
+
+\begin{table}[htbp]
+\centering
+\caption{The floor~\eqref{eq:t4_iso} of Theorem~\ref{thm:suhl} against the calculated thresholds of the five confined modes of a YIG nanodisk ($100\,\mathrm{nm}$ diameter, $5\,\mathrm{nm}$ thick) from the reduced-modal, resonant-term formulation of d'Aquino et al.~\cite{daquino2026} (Eq.~(20) and Table~II of the \texttt{arXiv:2601.07798v1} PDF, which are Eq.~(36) and Table~2 in the HTML version; $20\times 20\times 1$ mesh). Here $M_s = 140.7\,\mathrm{kA/m}$ and $\gamma = 2.2329\times 10^5\,\mathrm{m/(A\cdot s)}$, so that $f_M = 5.0002\,\mathrm{GHz}$; $\alpha = 0.01$ and $\mu_0 H_{\mathrm{ax}} = 30\,\mathrm{mT}$; $f_m$ is the mode frequency, $f_p$ the pump frequency, and $N_h$ is the coefficient listed for the mode in~\cite{daquino2026}. These thresholds are numerical, not experimental.}
+\label{tab:daquino}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Mode & $f_m$ (GHz) & $f_p/f_M$ & $h_{\mathrm{th}}/M_s$ & Floor~\eqref{eq:t4_iso} & Floor/$h_{\mathrm{th}}$ & RWA floor \\
+\midrule
+Mode 1 ($N_h = -0.8159$) & 2.0263 & 0.8105 & 0.0115 & 0.00810 & 70.5\% & 0.00810 \\
+Mode 2 ($N_h = +0.2853$) & 4.0673 & 1.6269 & 0.0388 & 0.02378 & 61.3\% & 0.02647 \\
+Mode 3 ($N_h = -0.3390$) & 4.5613 & 1.8245 & 0.0533 & 0.02987 & 56.0\% & 0.03329 \\
+Mode 4 ($N_h = +0.1582$) & 7.5450 & 3.0179 & 0.1457 & 0.08110 & 55.7\% & 0.09108 \\
+Mode 5 ($N_h = +0.1332$) & 7.7726 & 3.1089 & 0.1575 & 0.08602 & 54.6\% & 0.09666 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Published thresholds} Table~\ref{tab:daquino} compares the floor with the thresholds that d'Aquino et al.~\cite{daquino2026} calculated for a YIG nanodisk. The floor lies below all five, at $54.6\%$ to $70.5\%$ of the threshold, both for $\omega_p < \omega_M$ (Mode~1, where our floor and the RWA floor coincide) and for $\omega_p > \omega_M$ (Modes~2 to~5). The comparison is only indicative: their equilibrium is mostly aligned with the field, whereas Theorem~\ref{thm:suhl} assumes the uniform $\mvec_0=\zhat$, and their thresholds come from a reduced set of modes and not from a Floquet computation with all harmonics.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig4_suhl_polaron_saw.pdf}
+\caption{Theorems~\ref{thm:suhl} and~\ref{thm:polaron}. (a)~Computed period-doubling thresholds of $11$ films (circles; $\alpha_{\max}\in[0.02,0.10]$) and calculated thresholds of the five nanodisk modes of~\cite{daquino2026} (stars; $\alpha=0.01$) lie above the floor~\eqref{eq:t4_iso}, drawn for $\alpha_{\max}=0.01$ (solid) and for $\alpha_{\max}=0.10$ (dashed). No threshold with $\alpha_{\max}\le0.10$ can lie in the shaded region. (b)~Splitting $\Delta\omega_{\mathrm{MP}}/\omega_0$ at the magnon--phonon crossing for $36$ film models, below the ceiling $2\eta_{\mathrm{me}}$ of~\eqref{eq:t5_gap}. Films with homogeneous coupling follow $\sqrt{1+\eta_{\mathrm{me}}}-\sqrt{1-\eta_{\mathrm{me}}}$ (dotted) until a higher thickness band overtakes the upper branch. (c)~Isolation ratio $10\log_{10}(\max(\alpha_+,\alpha_-)/\min(\alpha_+,\alpha_-))$ of the attenuations $\alpha_\pm = \alpha_{\mathrm{SAW}}(\pm k)$ in the macrospin model against the helicity angle $\vartheta$ of the drive ($\alpha = 0.02$, $H_x = 0.6$, $H_z = 1.4$). Without DMI ($D=0$) it has a peak of $40.00\,\mathrm{dB}$ at $\vartheta_* = \arctan\sqrt{H_z/H_x} = 56.8^\circ$, where the backward drive is orthogonal to the resonant mode as in~\eqref{eq:t5_iso_cond}.}
+\label{fig:thm45}
+\end{figure}
+
+\subsection{Theorem 5: magnon polarons and acoustic isolation}
+\label{sec:num_me}
+
+\paragraph{Film models} We solve $36$ coupled magnetoelastic models of a film, each with $32$ layers and matrices of size $4N_z\times 4N_z$, $N_z=32$. They keep the axial-shear coupling $B_2(z) k$ and leave out the transverse shear term $\partial_z u$. The coupling is homogeneous (as in YIG), a step $B_2(z)$ that vanishes in the lower half of the film, or graded. Both inhomogeneous profiles also carry a step of the shear modulus, from $C_{44} = 1.0$ to $1.3$ for $z > h/2$. The norm $\eta_{\mathrm{me}}$ goes up to $0.727$, and all configurations obey~\eqref{eq:t5_gap} (Fig.~\ref{fig:thm45}(b)).
+
+The homogeneous films follow the exact curve $\Delta\omega_{\mathrm{MP}}/\omega_0 = \sqrt{1+\eta_{\mathrm{me}}} - \sqrt{1-\eta_{\mathrm{me}}}$ of a single polarization at ten of twelve points, with $50.0\%$ to $54.4\%$ of the ceiling $2\eta_{\mathrm{me}}$. At the other two points ($B_2 = 0.65$, $k \in \{1.5, 2.5\}$) a higher thickness band has overtaken the upper branch, and the full range is $39.8\%$ to $54.4\%$. The inhomogeneous films lie lower, because the magnetic and elastic modes overlap less and because of the step in $C_{44}$.
+
+\paragraph{YIG} We use the parameters of~\cite{kikkawa2016,flebus2017}: $\mu_0 M_s = 0.2439\,\mathrm{T}$, $\gamma_e/(2\pi) = 28.0\,\mathrm{GHz/T}$, $\rho = 5170\,\mathrm{kg/m}^3$, $c_\perp = 3900\,\mathrm{m/s}$, $C_{44} = \rho c_\perp^2 = 7.86\times 10^{10}\,\mathrm{Pa}$, and $B_\perp/(2\pi) = 1988\,\mathrm{GHz}$ from~\cite{flebus2017}, which gives $B_2 = \hbar a_0^{-3} B_\perp = 6.95\times 10^5\,\mathrm{J/m}^3$, with $a_0$ the lattice constant, and $\omega_{\mathrm{me}}/(2\pi) = 0.8859\,\mathrm{MHz}$. At $\mu_0 H = 1.0\,\mathrm{T}$ (\S III.A of~\cite{flebus2017}; Eq.~(22) of arXiv:1702.02270) the lower crossing with the transverse acoustic branch lies at $35.19\,\mathrm{GHz}$ when the perpendicular dipolar shift is included. There the two transverse magnetic stiffnesses are $\omega_1/(2\pi) = (\omega_H + D_{\mathrm{ex}} k^2)/(2\pi) = 31.94\,\mathrm{GHz}$ and $\omega_2/(2\pi) = (\omega_1 + \omega_M)/(2\pi) = 38.77\,\mathrm{GHz}$, where $\omega_H=\gamma_0H$ and $D_{\mathrm{ex}}$ is the exchange stiffness of the magnon dispersion. For axial shear coupled to the magnetization component along $\kvec$, whose stiffness is $\omega_2$, the exact plane-wave norm is $\eta_{\mathrm{me}} = \sqrt{\omega_{\mathrm{me}}/\omega_2} = 4.78\times 10^{-3}$, and the upper bound from~\eqref{eq:t5_stab} is $\sqrt{\omega_{\mathrm{me}}/\omega_1} = 5.27\times 10^{-3}$. Without the dipolar shift the crossing lies at $31.07\,\mathrm{GHz}$ and $\eta_{\mathrm{me}} = 5.34\times 10^{-3}$. YIG is therefore far inside the region of static stability.
+
+\paragraph{Acoustic isolation} For the SAW part we use a $2\times 2$ macrospin with a prescribed drive, two sweeps of ten helicity angles each, one without and one with DMI, and a single damping $\alpha = 0.02$. The stiffnesses are $H_x = 0.6$ and $H_z = 1.4$, the frequency is the resonance $\omega=\sqrt{H_xH_z}$ without DMI, and the drive in the components $(m_x,m_z)$ is $\mathbf{h}_{\mathrm{me}}(\pm k) = (\cos\vartheta,\pm i\sin\vartheta)$ with helicity angle $\vartheta$. This illustrates the peak in the isolation at fixed damping; it does not test the exponent of $\Theta(\varepsilon^{-2})$. We report the dimensionless attenuation
+\[
+\tilde{\alpha}_{\mathrm{SAW}}(\pm k) := \frac{4P_{\mathrm{SAW}}}{\omega}\alpha_{\mathrm{SAW}}(\pm k) = \mathbf{h}_{\mathrm{me}}(\pm k)^\dagger(\mathrm{Im}\,\chi(\omega,\pm k))\mathbf{h}_{\mathrm{me}}(\pm k),
+\]
+where $\mathbf{h}_{\mathrm{me}}$ is the drive $\fvec_{\mathrm{me}}$ of the macrospin. All values obey the ceiling~\eqref{eq:t5_saw}, which here reads $\tilde{\alpha}_{\mathrm{SAW}} \le \|\mathbf{h}_{\mathrm{me}}\|_{c_g^{-1}}^2/(\alpha\omega) = 54.55$. The ceiling is attained at $\vartheta=33.2^\circ$, and the forward value at $\vartheta_*$ is $45.83$. The backward attenuation is positive at every angle, as it must be at finite damping. When the drive helicity satisfies~\eqref{eq:t5_iso_cond}, that is, $\tan\vartheta_* = \sqrt{H_z/H_x}$ and $\vartheta_* = 56.8^\circ$, the isolation ratio without DMI has a sharp peak of $40.00\,\mathrm{dB}$, or $10{,}000:1$ (Fig.~\ref{fig:thm45}(c)).
+
+The same mechanism, helicity together with frequency nonreciprocity, underlies magnetoelastic SAW devices with high isolation. For a film of length $L$ the difference of transmission between the two directions is $8.686 L|\alpha_+-\alpha_-|$ decibels. Measured values reach $27.9\,\mathrm{dB}$ per millimeter of film in $\mathrm{CoFeB}/\mathrm{Pt}/\mathrm{LiNbO}_3$ at $6.77\,\mathrm{GHz}$~\cite{kuss2020} and $48.4\,\mathrm{dB}$ in total in $\mathrm{FeGaB}/\mathrm{Al}_2\mathrm{O}_3/\mathrm{FeGaB}/\mathrm{LiNbO}_3$ at $1.435\,\mathrm{GHz}$~\cite{shah2020}. Magneto-rotation coupling gives nearly $100\%$ rectification in $\mathrm{Ta}/\mathrm{CoFeB}/\mathrm{MgO}/\mathrm{LiNbO}_3$ at $6.1\,\mathrm{GHz}$~\cite{xu2020}.
+
+\FloatBarrier
+\section{Discussion, Scope, and Open Questions}
+\label{sec:discussion}
+
+All five theorems operate within linearized exchange--dipolar--DMI, linear-response Cornelissen--Bauer--Duine diffusion~\cite{cornelissen2016} reduced to conserved heat, scalar spin relaxation, and no thermospin coupling at the interface, Floquet-LLG, and linearized magnetoelastic PDE frameworks around stable static equilibria ($\eta_{\mathrm{NR}}, \eta_{\mathrm{AM}}, \eta_{\mathrm{me}} < 1$). Nonlinear large-amplitude soliton/domain-wall dynamics, bulk magnon--phonon heat relaxation, finite-amplitude Suhl saturation beyond the instability threshold, and quantum many-body renormalization beyond linear spin-wave theory lie outside these linear operator hypotheses.
+
+\medskip
+\noindent\textbf{Open Question 9.1 (Sharp optimal 3D spin-Seebeck cavity shape).}
+Among all bounded 3D Lipschitz domains $\Omega$ of fixed volume $|\Omega|$ and fixed heavy-metal contact area $|\Gamma_{\mathrm{HM}}|$ at finite Biot number $\Bi$, what geometry maximizes the screening factor $\Xi(\Omega,\Gamma_{\mathrm{HM}})$ of Theorem~\ref{thm:sse}?
+
+\medskip
+\noindent\textbf{Open Question 9.2 (Sharp high-frequency and combination-resonance constants for all-harmonic Floquet pumping).}
+In Theorem~\ref{thm:suhl}, the energy balance over the positive harmonics sharpens the low-frequency harmonic $T_p$-antiperiodic ($\mu=-1$) threshold unconditionally to $\|h_p\|_\infty > \alpha_{\min}\omega_p/\gamma_0$ (matching the asymptotic RWA plateau $1$), while the certified infinite-Jacobi norms $(C_{\mathrm{ell}}, C_{\mathrm{alp}}) \approx (2.2025, 0.7211)$ govern the high-frequency ellipticity branch~\eqref{eq:t4_full}--\eqref{eq:t4_iso}. Can the high-frequency ellipticity branch for physical 3D dipole--exchange magnets be tightened all the way to the two-harmonic RWA limit $(2, 0)$ (or does multi-harmonic coupling allow physical $\mu=-1$ thresholds strictly below the RWA high-frequency floor), and what sharp universal floor governs non-degenerate combination resonances crossing at complex Floquet multipliers $\mu = e^{\pm i\theta} \neq -1$?
+
+\medskip
+\noindent\textbf{Open Question 9.3 (Non-collinear and topological magnon--phonon bounds).}
+Can the method of Lemma~\ref{lem:master}, as used in Theorems~\ref{thm:nonreciprocity}, \ref{thm:afm}, and~\ref{thm:polaron}, be extended to non-collinear chiral antiferromagnets (e.g., $\mathrm{Mn}_3\mathrm{Sn}$) and topological Chern-number magnon bands to yield geometry-independent bounds on the magnon thermal Hall conductivity?
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\appendix
+\section{Proofs of the Theorems}
+\label{app:proofs}
+
+\subsection{Proof of Theorem~\ref{thm:nonreciprocity}}
+\label{app:thm1}
+
+\begin{proof}
+\emph{Part 1:} By Rellich--Kondrachov~\cite{evans2010,mclean2000} on the bounded Lipschitz cross-section $S$, $\mathscr{V}=H^1(S;\C^2)\hookrightarrow L^2(S;\C^2)$ is compact. Because $\Ncal(-k)=-\Ncal(k)$ is bounded Hermitian with spectrum in $[-\eta_{\mathrm{NR}}(k),\eta_{\mathrm{NR}}(k)]$, simultaneous strict coercivity (strict energetic stability) of $\Hcal(\pm k)$ is equivalent to $\eta_{\mathrm{NR}}(k) < 1$ (note that lossless spectral stability with negative-energy Krein signatures can persist at $\eta_{\mathrm{NR}} \ge 1$). Applying Lemma~\ref{lem:master} with $\Hcal_0=\Hcal_{\mathrm{even}}(k)$, $\Delta=\Hcal_{\mathrm{odd}}(k)$, and $\Gcal=c_g\sigma_y$ yields~\eqref{eq:t1_enclosure}--\eqref{eq:t1_ceiling}.
+
+\emph{Part 2(a):} From~\eqref{eq:demag_proj}, the $(z,x)$ block of $\Pmat_k$ has Fourier multiplier $k q_z/(k^2+q_y^2+q_z^2)$, giving $P_{zx}(k) = i K_k$ with $K_k = -\chi_S k\partial_z(-\Delta_\perp+k^2)^{-1}\chi_S$ real skew-symmetric ($K_k^T = -K_k$). Conjugating by $U = \diag(I, iI)$ maps $\sigma_y \mapsto \sigma_x$ and $\Hcal(k)\mapsto \tilde{\Hcal}(k) = \begin{pmatrix}H_z & -B_k \\ B_k & H_x\end{pmatrix}$ (symmetric since $(-B_k)^T = B_k$). Any real eigenpair $(\tilde{u},\tilde{v})$ obeys $H_z\tilde{u}-B_k\tilde{v} = \omega c_g\tilde{v}$ and $B_k\tilde{u}+H_x\tilde{v} = \omega c_g\tilde{u}$; taking inner products with $\tilde{u}$ and $\tilde{v}$ and using $\langle\tilde{v},B_k\tilde{u}\rangle = -\langle\tilde{u},B_k\tilde{v}\rangle$ gives $\langle\tilde{u},H_z\tilde{u}\rangle = \langle\tilde{v},H_x\tilde{v}\rangle$.
+
+\emph{Part 2(b):} For $k=0$, $K_0=0$ and there is nothing to prove; let $k\neq0$. Extending $f,g\in L^2(S)$ by $0$ to $\R^2$, Plancherel's theorem~\cite{folland1999} gives $|\langle f, K_k g\rangle| \le (\sup_{q_y,q_z}\frac{|k q_z|}{k^2+q_y^2+q_z^2})\|f\|\|g\| = \frac{1}{2}\|f\|\|g\|$, with strict inequality on any bounded $S$ because the multiplier attains $1/2$ only on the measure-zero set $q_y=0,|q_z|=|k|$ (while $K_k$ is compact on $L^2(S)$ since its multiplier maps $L^2(\R^2)\to H^1(\R^2)$). Taking a partial Fourier transform in $y$ alone ($\kappa := \sqrt{k^2+q_y^2} \ge |k|$), the 1D Green's function of $-\partial_z^2 + \kappa^2$ is $e^{-\kappa|z-z'|}/(2\kappa)$, so $-k\partial_z(-\partial_z^2+\kappa^2)^{-1}$ has kernel $g_{k,q_y}(z,z') = \frac{k}{2}\sgn(z-z')e^{-\kappa|z-z'|}$. On $[a,a+h]$, Schur's test~\cite{folland1999} yields
+\[
+\sup_{z\in[a,a+h]}\int_a^{a+h}|g_{k,q_y}(z,z')|\dd z' = \frac{|k|}{\kappa}\left(1 - e^{-\kappa h/2}\right) \le \frac{|k|h}{2}
+\]
+uniformly in $q_y\in\R$ (concavity places the maximum at $z=a+h/2$ and $1-e^{-x}\le x$ for $x\ge 0$). Plancherel in $y$ gives $\|K_k\| \le |k|h/2$, proving~\eqref{eq:t1_strip}. Submultiplicativity with $\|H_{z/x}^{-1/2}c_g^{1/2}\| \le \omega_{z/x,\min}^{-1/2}$ and $\|c_g^{-1/2}B_k c_g^{-1/2}\| = \|\omega_M^{1/2}K_k\omega_M^{1/2}\| \le \omega_{M,\max}\|K_k\|$ proves~\eqref{eq:t1_dip_eta}.
+
+\emph{Part 2(c):} Reflection $(Rf)(y,z):=f(y,-z)$ commutes with $H_z,H_x,c_g$ and anticommutes with $\partial_z$, so $R K_k R = -K_k = K_{-k}$; thus $\diag(R,R)$ unitarily conjugates $\tilde{\Hcal}(+k)$ to $\tilde{\Hcal}(-k)$ while commuting with $c_g\sigma_x$.
+
+\emph{Part 3:} In the Damon--Eshbach frame ($\mvec_0 \equiv +\yhat$) with constant $D/M_s = \beta_D$, $\Hcal_{\mathrm{DMI}}(k) = (-2\gamma_e\beta_D k)\Gcal$ (or generally $\Hcal_{\mathrm{DMI}}(k) = a(k)\Gcal$), so $\Hcal(\pm k)\psi=\omega\Gcal\psi \iff \Hcal^{\mathrm{no\text{-}DMI}}(\pm k)\psi=(\omega \pm 2\gamma_e\beta_D k)\Gcal\psi$. By reality of the underlying real-space energy functional, $\overline{\Hcal^{\mathrm{no\text{-}DMI}}(k)} = \Hcal^{\mathrm{no\text{-}DMI}}(-k)$ and $\overline{\Gcal} = -\Gcal$, so complex conjugation maps the positive spectrum of $-k$ onto the negative spectrum of $+k$; combined with reciprocity $\omega_n^{\mathrm{no\text{-}DMI}}(+k) = \omega_n^{\mathrm{no\text{-}DMI}}(-k)$ and strict coercivity, the full bare spectrum of $\Hcal^{\mathrm{no\text{-}DMI}}(\pm k)$ is $\{\pm\omega_n^{\mathrm{no\text{-}DMI}}(k)\}_{n\ge 1}$. Because $\omega_1^{\mathrm{no\text{-}DMI}}(k) > 2\gamma_e|\beta_D||k|$, the positive and negative bare spectra remain strictly separated from zero under the shift $\mp 2\gamma_e\beta_D k$, ruling out band relabeling and yielding $\omega_n(\pm k) = \omega_n^{\mathrm{no\text{-}DMI}}(k) \mp 2\gamma_e\beta_D k$ for every $n \ge 1$ and hence~\eqref{eq:t1_dmi_exact}. 
+
+Under Part~2's diagonal even-block hypotheses, $U^\dagger(\Hcal_{\mathrm{dip,odd}} - 2kD\sigma_y)U$ is symmetric off-diagonal with $(1,2)$-block $B_{\mathrm{tot}} = -B_k - 2kD I$ and $(2,1)$-block $B_{\mathrm{tot}}^T = B_k - 2kD I$; applying the triangle inequality to $\|H_z^{-1/2}B_{\mathrm{tot}}H_x^{-1/2}\|$ yields~\eqref{eq:t1_dmi_dip}.
+
+\emph{Part 4:} Take the explicit $3\times 3$ matrix realization ($c_g=I_3$, $\omega_M=1$) with $B = \begin{pmatrix}0&1/2&0\\-1/2&0&0\\0&0&0\end{pmatrix}$ ($\|B\|=1/2$, $|B|=\diag(1/2,1/2,0)$ so $\begin{pmatrix}|B|&iB\\iB&|B|\end{pmatrix}\succeq 0$), $H_z = |B| + 20v_1 v_1^T + 0.05 I_3$ ($v_1=(1,2,1)^T$), and $H_x = |B| + 20v_2 v_2^T + 0.05 I_3$ ($v_2=(2,-1,1)^T$). Direct diagonalization yields $|\omega_3(+k)-\omega_3(-k)| = 4.057\,\omega_M > 4\,\omega_M$, while strictly obeying~\eqref{eq:t1_ceiling} ($\eta_{\mathrm{NR}} = 0.9091$, $\max_n \frac{|\Delta\omega_n|}{\omega_n(+)+\omega_n(-)}/\eta_{\mathrm{NR}} = 0.9133 \le 1$).
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:sse}}
+\label{app:thm2}
+
+\begin{proof}
+\emph{Step 1 (Adjoint solution $\psi$):} The symmetric bilinear form $a_\psi(u,w) := \int_\Omega(\sigma_m\nabla u\cdot\nabla w + g_{\mathrm{sr}} uw)\dd x + \int_{\Gamma_{\mathrm{HM}}} G_s uw\dd S$ is bounded and coercive on $H^1(\Omega)$ via the Lipschitz trace theorem~\cite{evans2010,mclean2000}, giving unique $\psi\in H^1(\Omega)$ by Lax--Milgram. Testing~\eqref{eq:yukawa_adj} with $\psi^- = \min(\psi,0)$ and $(\psi-1)^+ = \max(\psi-1,0)$ yields $0 \le \psi \le 1$ a.e. Since $g_{\mathrm{sr}} \ge g_{\min} > 0$ and $G_s \ge G_{\min} > 0$, neither $\psi\equiv 1$ nor $\psi\equiv 0$ solves~\eqref{eq:yukawa_adj}. Testing~\eqref{eq:yukawa_adj} with $\psi$ gives $\int_\Omega(\sigma_m|\nabla\psi|^2 + g_{\mathrm{sr}}\psi^2)\dd x = \int_{\Gamma_{\mathrm{HM}}}G_s(1-\psi)\psi\dd S$; adding $\int_{\Gamma_{\mathrm{HM}}}G_s(1-\psi)^2\dd S$ yields $Y_{\mathrm{spin}} = \int_\Omega(\sigma_m|\nabla\psi|^2 + g_{\mathrm{sr}}\psi^2)\dd x + \int_{\Gamma_{\mathrm{HM}}}G_s(1-\psi)^2\dd S$, proving~\eqref{eq:xi_def} and $0 < \Xi < 1$.
+
+\emph{Step 2 (Global coupled energy form and $Y_s^{\mathrm{cpl}} \le Y_{\mathrm{spin}}$):} Define the quadratic dissipation functional on $U = (\mu,\tau,v)\in H^1(\Omega)\times H^1(\Omega)\times\R$, which is strictly coercive on the subspace with fixed Dirichlet trace $\tau|_{\Gamma_H\cup\Gamma_C}$ (eliminating the constant-temperature kernel):
+\[
+\Ecal(U,U) := \int_\Omega \left(\sigma_m|\nabla\mu|^2 + 2 L_{mT}\nabla\mu\cdot\nabla\tau + \frac{\kappa}{T_0}|\nabla\tau|^2\right)\dd x + \int_\Omega g_{\mathrm{sr}}\mu^2\dd x + \int_{\Gamma_{\mathrm{HM}}} G_s(\mu - v)^2\dd S.
+\]
+Testing~\eqref{eq:cbd_pde} for any two solutions $U_a,U_b$ gives $\Ecal(U_a,U_b) = -v_a I_{s,b} + (\Delta T_a/T_0)Q_b$, so the $2\times 2$ terminal response matrix $\mathbf{M} = \begin{pmatrix} Y_s^{\mathrm{cpl}} & \Lambda_{sT} \\ \Lambda_{sT} & K_{\mathrm{sc}}T_0 \end{pmatrix}$ relating $(I_s,Q)$ to $(-v,\Delta T/T_0)$ is symmetric positive definite (with $K_{\mathrm{oc}} = K_{\mathrm{sc}} - \Lambda_{sT}^2/(Y_s^{\mathrm{cpl}} T_0) > 0$). At $(v=-1,\Delta T=0)$, the unique solution minimizes $\Ecal((\mu,\tau,-1),(\mu,\tau,-1))$ over $\mu\in H^1(\Omega)$, $\tau|_{\Gamma_H\cup\Gamma_C}=0$; testing with $(\mu,\tau)=(-\psi,0)$ gives $Y_s^{\mathrm{cpl}} \le \Ecal((-\psi,0,-1),(-\psi,0,-1)) = Y_{\mathrm{spin}}$.
+
+\emph{Step 3 (Adjoint reciprocity~\eqref{eq:t2_recip}):} Testing the $\mu$-equation in~\eqref{eq:cbd_pde} with $\psi$ and subtracting~\eqref{eq:yukawa_adj} tested with $\mu$ yields $I_s + v Y_{\mathrm{spin}} = -\int_\Omega L_{mT}\nabla\psi\cdot\nabla\tau\dd x$ for every load $v\in\R$. Setting $v=0$ and $I_s=0$ gives both identities in~\eqref{eq:t2_recip}.
+
+\emph{Step 4 (Efficiency ceiling~\eqref{eq:t2_eff}):} For the open-circuit solution $U_{\mathrm{oc}}$ at $(I_s=0, \Delta T = T_0)$, $v_{\mathrm{oc}} = \Lambda_{sT}/Y_s^{\mathrm{cpl}}$ and $\Ecal(U_{\mathrm{oc}},U_{\mathrm{oc}}) = K_{\mathrm{oc}}T_0 > 0$. Completing the square in $\nabla\mu_{\mathrm{oc}}$ inside $\Lmat$ gives $\int_\Omega \frac{\kappa_{\mathrm{oc}}}{T_0}|\nabla\tau_{\mathrm{oc}}|^2\dd x \le K_{\mathrm{oc}} T_0$. Applying Cauchy--Schwarz to~\eqref{eq:t2_recip} gives
+\[
+v_{\mathrm{oc}}^2 Y_{\mathrm{spin}}^2 \le \left(\int_\Omega \frac{L_{mT}^2 T_0}{\sigma_m\kappa_{\mathrm{oc}}}\,\sigma_m|\nabla\psi|^2\dd x\right)\left(\int_\Omega\frac{\kappa_{\mathrm{oc}}}{T_0}|\nabla\tau_{\mathrm{oc}}|^2\dd x\right) \le z_{\max}\left(\int_\Omega\sigma_m|\nabla\psi|^2\dd x\right)(K_{\mathrm{oc}} T_0).
+\]
+Dividing by $Y_{\mathrm{spin}} K_{\mathrm{oc}} T_0 > 0$ and applying $Y_s^{\mathrm{cpl}} \le Y_{\mathrm{spin}}$ yields $Z_s^{\mathrm{eff}}T_0 = \frac{v_{\mathrm{oc}}^2 Y_s^{\mathrm{cpl}}}{K_{\mathrm{oc}}T_0} \le z_{\max}\Xi(\Omega,\Gamma_{\mathrm{HM}})$. If $\Lambda_{sT}=0$, then $v_{\mathrm{oc}}=0$, $Z_s^{\mathrm{eff}}=0$, and $I_s(v)v = -Y_s^{\mathrm{cpl}}v^2 \le 0$ so $\eta_{\mathrm{SSE}}(\Omega)=0$, satisfying~\eqref{eq:t2_eff} trivially. Otherwise $\Lambda_{sT}\neq 0$; writing $v = \theta v_{\mathrm{oc}}$, the power-generation domain $\{Q(v)>0,\,I_s(v)v\ge 0\}$ is precisely $\theta \in [0,1]$ (on which $Q(\theta) \ge Q_{\mathrm{oc}} > 0$), where $\eta(\theta)/\eta_C = Z\theta(1-\theta)/[1 + Z(1-\theta)]$ ($Z:=Z_s^{\mathrm{eff}}T_0$) attains its unique maximum $(\sqrt{1+Z}-1)/(\sqrt{1+Z}+1)$ at $\theta_* = \frac{\sqrt{1+Z}}{1+\sqrt{1+Z}} = \frac{1+Z-\sqrt{1+Z}}{Z} \in (0,1)$, proving~\eqref{eq:t2_eff}.
+
+\emph{Step 5 (Weak-distributional flux positivity for~\eqref{eq:t2_sc_bound}):} When $\jvec_q = -\kappa\nabla\tau$ with $L_{mT}/\kappa$ constant, integration by parts in~\eqref{eq:t2_recip} gives the equality in~\eqref{eq:t2_sc_bound}. By the weak maximum principle, $0\le\tau\le\Delta T$ a.e. For any nonnegative $\varphi\in H^1(\Omega)$ with $\varphi|_{\Gamma_H}=0$ and any $\varepsilon > 0$, set $w_\varepsilon := (\varphi - \tau/\varepsilon)^+\in H^1(\Omega)$; since $\varphi - w_\varepsilon = 0$ on $\Gamma_H\cup\Gamma_C$, $\int_\Omega\kappa\nabla\tau\cdot\nabla(\varphi-w_\varepsilon)\dd x = 0$, whence Young's inequality gives
+\begin{align*}
+\langle q_n^{\mathrm{out}},\varphi\rangle_{\Gamma_C}
+&= -\int_\Omega\kappa\nabla\tau\cdot\nabla w_\varepsilon\dd x
+ = \int_{\{\tau<\varepsilon\varphi\}}\left(\frac{1}{\varepsilon}\kappa|\nabla\tau|^2 - \kappa\nabla\tau\cdot\nabla\varphi\right)\dd x \\
+&\ge -\frac{\varepsilon}{4}\int_{\{\tau<\varepsilon\varphi\}}\kappa|\nabla\varphi|^2\dd x \xrightarrow{\;\varepsilon\to 0^+\;} 0.
+\end{align*}
+Thus $q_n^{\mathrm{out}} \ge 0$ (and symmetrically $q_n^{\mathrm{in}}\ge 0$) as nonnegative Radon measures without requiring $C^2$ regularity or Hopf's lemma. 
+
+Letting $M := \esssup_{\Gamma_C}\psi \in (0,1]$, the weak maximum principle gives $(\psi - M)^+ = 0$ a.e.\ on $\Omega$; choosing a smooth cutoff $\chi \in C^\infty(\overline{\Omega};[0,1])$ with $\chi \equiv 1$ near $\Gamma_C$ and $\chi \equiv 0$ near $\Gamma_H$ yields nonnegative $\varphi := \chi(M-\psi) \in H^1(\Omega)$ vanishing on $\Gamma_H$, whence $0 \le \langle q_n^{\mathrm{out}}, \varphi\rangle_{\Gamma_C} = M Q - \langle q_n^{\mathrm{out}}, \psi\rangle_{\Gamma_C}$ and~\eqref{eq:t2_sc_bound} follows directly in $H^1(\Omega)$ (since $\langle q_n^{\mathrm{in}}, \psi\rangle_{\Gamma_H} \ge 0$).
+
+\emph{Step 6 (Homogeneous 1D-vs-3D separation~\eqref{eq:t2_1d}--\eqref{eq:t2_3d}):} On $[0,d]$ with $\Gamma_{\mathrm{HM}}=\{0\}$, $\psi(x) = \psi_0\cosh((d-x)/\lambda_m)/\cosh u$ ($u=d/\lambda_m$, $\psi_0 = \Bi/(\Bi+\tanh u)$); direct integration yields the equality in~\eqref{eq:t2_1d}. Cross-multiplying $\Xi_{\mathrm{1D}} < \frac{1}{2}\Bi/(1+\Bi)$ reduces it to $e^{-u} < (\Bi+1)u/\sinh u$. Setting $g(u):=2ue^u - 2\sinh u = (2u-1)e^u + e^{-u}$, we have $g(0)=0$ and $g'(u) = (2u+1)e^u - e^{-u} > 0$ for all $u > 0$, hence $e^{-u} < u/\sinh u < (\Bi+1)u/\sinh u$, proving~\eqref{eq:t2_1d} strictly; similarly, the decoupled 1D current-to-heat ceiling $(1-\sech u)/(\Bi+\tanh u) < 1/(1+\Bi)$ reduces by cross-multiplication to $\tanh u + \sech u - (1 - \Bi\sech u) = (1 - e^{-u} + \Bi)/\cosh u > 0$ for all $u, \Bi > 0$. 
+
+For the bounded hemispherical shell $\Omega_{R,R_{\mathrm{out}}}$ ($R_{\mathrm{out}} > R$) with Neumann condition $\partial_r\psi(R_{\mathrm{out}})=0$, setting $\ell := (R_{\mathrm{out}}-R)/\lambda_m$, the exact radial solution is
+\[
+\psi_{R_{\mathrm{out}}}(r) = \psi_{0,R_{\mathrm{out}}}\frac{R}{r}\frac{\cosh((R_{\mathrm{out}}-r)/\lambda_m) - (\lambda_m/R_{\mathrm{out}})\sinh((R_{\mathrm{out}}-r)/\lambda_m)}{\cosh\ell - (\lambda_m/R_{\mathrm{out}})\sinh\ell}
+\]
+(smooth for all $R_{\mathrm{out}} > R > 0$, with $\psi_{0,R_{\mathrm{out}}}$ fixed by the inner Robin BC at $r=R$); for $R_{\mathrm{out}} > \lambda_m$, introducing $\beta := \frac{R_{\mathrm{out}}/\lambda_m+1}{R_{\mathrm{out}}/\lambda_m-1}e^{-2\ell}$ rewrites this identically as
+\[
+\psi_{R_{\mathrm{out}}}(r) = \psi_{0,R_{\mathrm{out}}}\frac{R}{r}\frac{e^{-(r-R)/\lambda_m}+\beta e^{(r-R)/\lambda_m}}{1+\beta}
+\]
+with $\psi_{0,R_{\mathrm{out}}} = \Bi/(\Bi + \lambda_m/R + (1-\beta)/(1+\beta))$. As $R_{\mathrm{out}}\to\infty$ at fixed $R>0$, $\psi_{R_{\mathrm{out}}}$ converges in $H^1(\Omega_{R,R_{\mathrm{out}}})$ at rate $O(e^{-\ell})$ to the exterior radial limit $\psi(r) = \psi_0 (R/r)e^{-(r-R)/\lambda_m}$ ($\psi_0 = \Bi/(\Bi+1+\lambda_m/R)$), whereas the cross term $2\ell\beta$ in the bulk relaxation integral $\int_0^\ell (e^{-t}+\beta e^t)^2\dd t$ governs the screening-factor convergence rate:
+\[
+\Xi_{\mathrm{3D}}(R;\Bi) - \Xi(\Omega_{R,R_{\mathrm{out}}}) = \frac{2\Bi}{(1+\lambda_m/R)(\Bi + 1 + \lambda_m/R)}\,\ell\,e^{-2\ell} + O(e^{-2\ell}) = O\!\left((1+\ell)\,e^{-2\ell}\right).
+\]
+Setting $s := \lambda_m/R$, direct algebra yields
+\[
+\Xi_{\mathrm{3D}}(R;\Bi) - \frac{\Bi}{2(1+\Bi)} = \frac{\Bi\,s\,(\Bi - s)}{2(1+\Bi)(1+s)(1+\Bi+s)} > 0 \quad \Longleftrightarrow \quad R > \frac{\lambda_m}{\Bi},
+\]
+so for every $\Bi > 0$ and any fixed $R > \lambda_m/\Bi$, all sufficiently large bounded shells $\Omega_{R,R_{\mathrm{out}}}$ strictly exceed the homogeneous 1D ceiling $\frac{1}{2}\Bi/(1+\Bi)$. Differentiating in $s$ gives the exact maximizer $s_* = (\sqrt{1+2\Bi}-1)/2$ (i.e., $R_* = 2\lambda_m/(\sqrt{1+2\Bi}-1)$), sending $\Xi_{\mathrm{3D}}(R_*;\Bi)\to 1$ as $\Bi\to\infty$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:afm}}
+\label{app:thm3}
+
+\begin{proof}
+\emph{Step 1 (Magnetization--N\'eel reduction):} Conjugating~\eqref{eq:afm_pencil} by $Q := \frac{1}{\sqrt{2}}\begin{pmatrix}I_2&I_2\\I_2&-I_2\end{pmatrix}$ ($Q^T=Q=Q^{-1}$) maps $\Gcal_{\mathrm{AF}}\mapsto c_g\begin{pmatrix}0&\sigma_y\\\sigma_y&0\end{pmatrix}$ and $\Hcal_{\mathrm{AF}}(\kvec)\mapsto \begin{pmatrix}H_m(\kvec) & \delta H(\kvec) \\ \delta H(\kvec) & H_n(\kvec)\end{pmatrix}$, confining $2H_{\mathrm{dip}}$ exclusively to the magnetization block $H_m$.
+
+\emph{Step 2 (Part 1):} At $\delta H=0$, eliminating $\mvec_+ = \omega H_m^{-1} c_g \sigma_y \nvec_\perp$ yields the self-adjoint problem $H_n \nvec_\perp = \omega^2(c_g\sigma_y H_m^{-1} c_g\sigma_y)\nvec_\perp$ on $H^1(S;\C^2)$ (identical for $\pm\omega$). Since $\sigma_y$ is unitary and commutes with scalar $c_g$, $c_g\sigma_y H_m^{-1} c_g\sigma_y \preceq \omega_{m,\min}^{-1}c_g I_2$ (and $\succeq \omega_{m,\max}^{-1}c_g I_2$ when $H_m$ is bounded on $L^2$), so Courant--Fischer~\cite{reedsimon1978} gives the AFMR enclosure. Letting $H_m|_{\mathrm{dip}=0} := 2J_{\mathrm{AF}}I_2 + H_{m,0}(\kvec)$, since $H_m|_{\mathrm{dip}=0} \succeq 2J_{\mathrm{AF}}I_2 \succeq 2\omega_{E,\min}c_g I_2$ and $0 \preceq 2H_{\mathrm{dip}} \preceq 2\omega_{M,\max}c_g I_2$, we obtain the operator sandwich
+\[
+H_m|_{\mathrm{dip}=0} \preceq H_m(H_{\mathrm{dip}}) \preceq \left(1 + \frac{\omega_{M,\max}}{\omega_{E,\min}}\right)H_m|_{\mathrm{dip}=0};
+\]
+operator monotonicity of inversion~\cite{bhatia1997} and Courant--Fischer yield~\eqref{eq:t3_stray}.
+
+\emph{Step 3 (Part 2):} For frozen bounded $H_m$ and $H_n(\kvec) = H_{n,\perp} + A_n|\kvec|^2 I_2$ ($H_{n,\perp}\succeq 0$), define for each nonzero $\vvec \in H^1(S;\C^2)$ the Rayleigh frequency $\rho(\vvec;\kvec) := \sqrt{a(\vvec) + b(\vvec)|\kvec|^2}$ where $a(\vvec) := \langle\vvec,H_{n,\perp}\vvec\rangle/\langle\vvec,c_g\sigma_y H_m^{-1} c_g\sigma_y\vvec\rangle \ge 0$ and $b(\vvec) := \langle\vvec,A_n\vvec\rangle/\langle\vvec,c_g\sigma_y H_m^{-1} c_g\sigma_y\vvec\rangle > 0$. Substituting $\wvec = H_m^{-1/2}c_g\sigma_y\vvec$ and using $\sigma_y^2 = I_2$ gives $b(\vvec) \le \|A_n^{1/2}c_g^{-1}H_m c_g^{-1}A_n^{1/2}\| = (c_{\mathrm{AF}}^{\max})^2$. By the reverse triangle inequality in $\R^{d+1}$,
+\begin{align*}
+\left|\rho(\vvec;\kvec_1) - \rho(\vvec;\kvec_2)\right|
+&= \left|\left\|(\sqrt{a(\vvec)},\,\sqrt{b(\vvec)}\kvec_1)\right\|_2 - \left\|(\sqrt{a(\vvec)},\,\sqrt{b(\vvec)}\kvec_2)\right\|_2\right| \\
+&\le \sqrt{b(\vvec)}\,|\kvec_1 - \kvec_2| \le c_{\mathrm{AF}}^{\max}\,|\kvec_1 - \kvec_2|
+\end{align*}
+uniformly in $\vvec \neq \mathbf{0}$. 
+
+Because Courant--Fischer $\omega_j^{(0)}(\kvec) = \inf_{\dim V = j}\sup_{\vvec\in V\setminus\{\mathbf{0}\}}\rho(\vvec;\kvec)$ (and its restriction to $V \subset \mathscr{S}$ for any $\kvec$-independent invariant polarization sector $\mathscr{S}$, indexing $\omega_{r,\mathscr{S}}^{(0)}(\kvec)$) preserves uniform additive shifts,~\eqref{eq:t3_vel} follows for all $\kvec_1,\kvec_2\in\R^d$ and all $j \ge 1$ (including crossings); when $H_{n,\perp}\succ 0$, all eigenvalues are strictly positive on $\R^d$, whereas when $H_{n,\perp}\succeq 0$ has a nontrivial kernel at $\kvec=\mathbf{0}$, retaining those zero modes in the sorted nonnegative spectrum preserves~\eqref{eq:t3_vel} continuously across $\kvec=\mathbf{0}$ (avoiding index jumps from omitting $\omega=0$; differentiability follows from real-analyticity of simple eigenvalues of the squared-frequency pencil and smoothness of $\sqrt{\cdot}$ on $(0,\infty)$ whenever $\omega_j^{(0)}(\kvec) > 0$, or $\omega_{r,\mathscr{S}}^{(0)}(\kvec) > 0$ within $\mathscr{S}$, whereas a simple zero eigenvalue of the squared-frequency pencil at $\kvec=\mathbf{0}$ corresponds to a defective zero eigenvalue of the first-order pencil and may produce a conical kink $\propto |\kvec|$ that nevertheless obeys~\eqref{eq:t3_vel}). 
+
+For the sharpness construction on connected nonempty $S$ with $K_\perp = \diag(K_0, K_0+\epsilon)$, $H_{\mathrm{dip}}=0$, and Neumann Laplacian eigenvalues $0 = \nu_0 < \nu_1 \le \nu_2 \le \dots$, $\sigma_y$ swaps $x$ and $y$ in $H_m^{-1}$, yielding $\omega_{x,q}^2 = c_g^{-2}(2J_{\mathrm{AF}}+K_0+\epsilon)(K_0+A_n(|\kvec|^2+\nu_q))$ and $\omega_{y,q}^2 = c_g^{-2}(2J_{\mathrm{AF}}+K_0)(K_0+\epsilon+A_n(|\kvec|^2+\nu_q))$. Hence $\omega_{x,0}^2 - \omega_{x,q}^2 = -c_g^{-2}(2J_{\mathrm{AF}}+K_0+\epsilon)A_n\nu_q < 0$ for all $q \ge 1$, while $\omega_{x,0}^2 - \omega_{y,q}^2 = c_g^{-2}[\epsilon(A_n|\kvec|^2 - 2J_{\mathrm{AF}}) - (2J_{\mathrm{AF}}+K_0)A_n\nu_q]$ for all $q \ge 0$, establishing strict simplicity away from the stated discrete crossing set and $|\nabla_{\kvec}\omega_{x,0}(\kvec)| = c_{\mathrm{AF}}^{\max}(1 + K_0/(A_n|\kvec|^2))^{-1/2} \to c_{\mathrm{AF}}^{\max}$ as $|\kvec|\to\infty$. 
+
+For Part~2(b), when $H_m(\kvec) = H_{m,\perp}+A_m|\kvec|^2 I_2$ also depends on $\kvec$, at any simple eigenvalue (in the full spectrum or within an invariant sector $\mathscr{S}$), Hellmann--Feynman~\cite{kato1976} on the Rayleigh quotient with $\partial_{\kvec}(H_m^{-1}) = -2\kvec H_m^{-1}A_m H_m^{-1}$ yields the stated $O(|\kvec|)$ bound.
+
+\emph{Step 4 (Part 3):} Setting $\Hcal_0 = \diag(H_m,H_n)$ and $\Delta = \begin{pmatrix}0&\delta H\\\delta H&0\end{pmatrix}$ gives $\|\Hcal_0^{-1/2}\Delta\Hcal_0^{-1/2}\| = \eta_{\mathrm{AM}}(\kvec) < 1$. Because $\Gcal_{\mathrm{mn}} = c_g\begin{pmatrix}0&\sigma_y\\\sigma_y&0\end{pmatrix}$ is purely off-diagonal, $\Hcal_0^{-1/2}\Gcal_{\mathrm{mn}}\Hcal_0^{-1/2}$ maps through the compact operator $H_n^{-1/2}:L^2\to H^1\hookrightarrow L^2$ even on the sigma-model space $L^2\times H^1$, so Lemma~\ref{lem:master} immediately proves~\eqref{eq:t3_am_gen} for arbitrary anisotropic 3D $H_{\mathrm{dip}}$. 
+
+When $[H_m,\sigma_y]=[H_n,\sigma_y]=[\delta H,\sigma_y]=0$, $\Hcal_{\mathrm{AF}}$ block-diagonalizes into the two invariant circular sectors $\sigma_y = \pm 1$ with $\Gcal_\pm = \pm c_g\sigma_x$ and sector contraction norms $\eta^\pm \le \eta_{\mathrm{AM}}$ ($\max(\eta^+,\eta^-) = \eta_{\mathrm{AM}}$). Conjugating the $\sigma_y = -1$ sector by $\diag(I,-I)$ flips $\Gcal_- \mapsto +c_g\sigma_x$ and $\delta H^- \mapsto -\delta H^-$ without changing $\eta^-$, so applying Lemma~\ref{lem:master} Part~2 separately to each sector together with bare-sector isospectrality ($\omega_n^{(0),+} = \omega_n^{(0),-} = \omega_n^{(0),\mathrm{sec}}$) places both $\omega_{n,+}$ and $\omega_{n,-}$ inside the common interval $[(1-\eta_{\mathrm{AM}})\omega_n^{(0),\mathrm{sec}}, (1+\eta_{\mathrm{AM}})\omega_n^{(0),\mathrm{sec}}]$; the monotone ratio map from Lemma~\ref{lem:master} Proof Step~4 then yields~\eqref{eq:t3_am}, and submultiplicativity gives~\eqref{eq:t3_nonenh}.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:suhl}}
+\label{app:thm4}
+
+\begin{proof}
+\emph{Step 1 (Symmetry identities):} Since $J^T=-J$ and $J^2=-I_2$, $J\Hcal_{\mathrm{circ}} = \Hcal_{\mathrm{circ}}J$ is skew-symmetric (so $\langle\mvec,J\Hcal_{\mathrm{circ}}\mvec\rangle = 0$ identically on real $\mvec$) while $J\Hcal_{\mathrm{ell}} = -\Hcal_{\mathrm{ell}}J$ is symmetric. For isotropic/uniaxial magnets, $\Hcal_{\mathrm{ell}} = \frac{1}{2}\mu_0 M_s(\Pmat + J\Pmat J)M_s$; since $0\preceq\Pmat\preceq I$ and $-I\preceq J\Pmat J\preceq 0$, $\|\frac{1}{2}(\Pmat+J\Pmat J)\|\le\frac{1}{2}$ and $\omega_{\mathrm{ell}}\le\frac{1}{2}\omega_{M,\max}$.
+
+\emph{Step 2 (Part 1):} Multiplying~\eqref{eq:suhl_pde} on the left by $(J+\alpha I)^{-1} = (-J+\alpha I)/(1+\alpha^2)$ (which commutes with scalar $c_g(\xvec)$ at constant $\alpha$) and taking the $L^2$-inner product with $\mvec$ eliminates the skew terms $\langle\mvec,J\Hcal_{\mathrm{circ}}\mvec\rangle$ and $\langle\mvec,J\mvec\rangle$, yielding $\frac{1}{2}\frac{\dd}{\dd t}E(t) \le -\frac{\alpha}{1+\alpha^2}(\omega_{\min} + \gamma_0 h_p(t))E(t)$ for $E(t):=\langle\mvec,c_g\mvec\rangle$ and $\omega_{\min} := \lambda_{\min}(c_g^{-1/2}\Hcal_0 c_g^{-1/2}) > 0$. With $\Phi(t):=\frac{2\alpha\gamma_0}{1+\alpha^2}\int_0^t h_p(s)\dd s$ ($T_p$-periodic and bounded), $e^{\Phi(t)}E(t)$ decays exponentially at rate $2\alpha\omega_{\min}/(1+\alpha^2)$.
+
+\emph{Step 3 (Positive-frequency telescoping for Part 2 and total energy balance):} Expand the real $T_p$-antiperiodic ($2T_p$-periodic) solution in half-integer harmonics $\mvec(\xvec,t) = \sum_{n\in\Z}\mathbf{c}_n(\xvec)e^{i\omega_n t}$ ($\omega_n=(n+\frac{1}{2})\omega_p$, $\mathbf{c}_{-1-n}=\overline{\mathbf{c}_n}$, with $\sum_{n\in\Z}\omega_n^2\|\mathbf{c}_n\|_{L^2}^2 < \infty$ and $\sum_{n\in\Z}\|\mathbf{c}_n\|_{H^1}^2 < \infty$). Setting $D_\alpha := \alpha c_g$ and $F := \gamma_0 c_g h_p$ (both Hermitian multiplication operators), the $n$-th Fourier component of~\eqref{eq:suhl_pde} reads
+\[
+\left(\Hcal_0 + i\omega_n c_g J + i\omega_n D_\alpha\right)\mathbf{c}_n + \frac{1}{2} F(\mathbf{c}_{n-1} + \mathbf{c}_{n+1}) = \mathbf{0} \qquad (n\in\Z).
+\]
+
+
+Testing with $\mathbf{c}_n \in H^1(\Omega;\C^2)$ and taking imaginary parts eliminates the Hermitian static and gyroscopic terms $\Hcal_0$ and $i\omega_n c_g J = \omega_n c_g\sigma_y$, yielding $\omega_n\langle\mathbf{c}_n, D_\alpha\mathbf{c}_n\rangle + \frac{1}{2}\mathrm{Im}\langle\mathbf{c}_n, F\mathbf{c}_{n-1}\rangle + \frac{1}{2}\mathrm{Im}\langle\mathbf{c}_n, F\mathbf{c}_{n+1}\rangle = 0$. Summing over $n = 0, \dots, N$, every internal pump pair cancels identically because $\langle\mathbf{c}_k, F\mathbf{c}_{k+1}\rangle + \langle\mathbf{c}_{k+1}, F\mathbf{c}_k\rangle \in \R$ (since $F = F^\dagger$), leaving $\sum_{n=0}^N \omega_n\langle\mathbf{c}_n, D_\alpha\mathbf{c}_n\rangle = -\frac{1}{2}\mathrm{Im}\langle\mathbf{c}_0, F\mathbf{c}_{-1}\rangle - \frac{1}{2}\mathrm{Im}\langle\mathbf{c}_N, F\mathbf{c}_{N+1}\rangle$. Letting $N\to\infty$ (using $\|\mathbf{c}_N\|_{L^2}\to 0$ from $\mvec\in H^1_t L^2_x$) yields the exact all-harmonic identity
+\[
+\sum_{n=0}^{\infty}\omega_n\langle\mathbf{c}_n, \alpha c_g\mathbf{c}_n\rangle = -\frac{1}{2}\mathrm{Im}\langle\mathbf{c}_0, \gamma_0 c_g h_p\mathbf{c}_{-1}\rangle.
+\]
+
+
+Since $\omega_n \ge \frac{1}{2}\omega_p$ for $n \ge 0$ and reality $\mathbf{c}_{-1}=\overline{\mathbf{c}_0}$ gives $\|c_g^{1/2}\mathbf{c}_{-1}\|_{L^2} = \|c_g^{1/2}\mathbf{c}_0\|_{L^2}$, we obtain $\frac{1}{2}\alpha_{\min}\omega_p\sum_{n=0}^\infty\|c_g^{1/2}\mathbf{c}_n\|_{L^2}^2 \le \frac{1}{2}\gamma_0\|h_p\|_\infty\|c_g^{1/2}\mathbf{c}_0\|_{L^2}^2$. A nontrivial solution must have $\mathbf{c}_0\neq\mathbf{0}$ (else the right-hand side vanishes, forcing $\mathbf{c}_n=\mathbf{0}$ for all $n\ge 0$ and by conjugation all $n\in\Z$). Dividing by $\frac{1}{2}\|c_g^{1/2}\mathbf{c}_0\|_{L^2}^2 > 0$ gives $\|h_p\|_\infty \ge \alpha_{\min}\omega_p/\gamma_0$; equality would force $\mathbf{c}_n=\mathbf{0}$ for all $n\ge 1$, whereupon the $n=1$ mode equation reduces to $\frac{1}{2}F\mathbf{c}_0 = \mathbf{0}$, hence $F\mathbf{c}_{-1} = \overline{F\mathbf{c}_0} = \mathbf{0}$, making the right-hand side vanish and contradicting positive dissipation on the left-hand side. This proves the strict bound~\eqref{eq:t4_ellfree}. 
+
+To prove unconditional sharpness of the constant $1$, let $\Omega\subset\R^3$ be any nonempty bounded Lipschitz domain with Neumann boundary conditions, uniform $M_s, A_{\mathrm{ex}}, \alpha > 0$, strictly coercive orthorhombic operator $\Hcal_0 = -\nabla\cdot(A_{\mathrm{ex}}\nabla)I_2 + c_g\diag(\omega_x,\omega_y)$ ($\omega_x > \omega_y > 0$), pump frequency $\omega_p = 2\sqrt{\omega_x\omega_y}$ ($T_p = 2\pi/\omega_p$), and uniform pump $h_p = \alpha q\omega_p/\gamma_0$ ($q > 0$). Any spatially constant $\mvec(\xvec,t) \equiv \mvec(t)\in\R^2$ satisfies $\nabla\mvec = \mathbf{0}$ identically (so the exchange term and Neumann boundary terms vanish identically in the weak form of~\eqref{eq:suhl_pde}), reducing~\eqref{eq:suhl_pde} exactly to the $2\times 2$ real ODE $\dot\mvec = A(t;\alpha,q)\mvec$ with $A(t;\alpha,q) := -(J+\alpha I_2)^{-1}(\diag(\omega_x,\omega_y) + \alpha q\omega_p\cos(\omega_p t)I_2)$. 
+
+Because $(J+\alpha I_2)^{-1} = (-J+\alpha I_2)/(1+\alpha^2)$ is real-analytic for $\alpha\in(-1,1)$, the fundamental monodromy matrix $M(\alpha,q)$ at $t=T_p$ is real-analytic on $(-1,1)\times\R$. At $\alpha=0$, $A(t;0,q) = A_0 := \begin{pmatrix}0&-\omega_y\\\omega_x&0\end{pmatrix}$ obeys $A_0^2 = -(\omega_p/2)^2 I_2$, so $M(0,q) = e^{A_0 T_p} = -I_2$ identically for all $q\in\R$. Therefore $M(\alpha,q) + I_2 = \alpha\,\widetilde{M}(\alpha,q)$ with $\widetilde{M}$ real-analytic on $(-1,1)\times\R$ and $\widetilde{M}(0,q) = M_1(q) := e^{A_0 T_p}\int_0^{T_p} e^{-A_0 t}B_1(t;q)e^{A_0 t}\dd t = -\int_0^{T_p} e^{-A_0 t}B_1(t;q)e^{A_0 t}\dd t$, where $B_1(t;q) := \partial_\alpha A(t;0,q) = -\diag(\omega_x,\omega_y) + q\omega_p\cos(\omega_p t)J$. Direct integration of the trigonometric polynomials over $[0,T_p]$ gives
+\[
+M_1(q) = \begin{pmatrix} \frac{\pi(\omega_x+\omega_y)}{2\sqrt{\omega_x\omega_y}} & \frac{\pi q(\omega_x-\omega_y)}{2\omega_x} \\ \frac{\pi q(\omega_x-\omega_y)}{2\omega_y} & \frac{\pi(\omega_x+\omega_y)}{2\sqrt{\omega_x\omega_y}} \end{pmatrix}, \qquad
+\det M_1(q) = \frac{\pi^2}{4\omega_x\omega_y}\!\left[(\omega_x+\omega_y)^2 - q^2(\omega_x-\omega_y)^2\right].
+\]
+
+
+Hence the real-analytic scalar function $\Phi(\alpha,q) := \det\widetilde{M}(\alpha,q) = \alpha^{-2}\det(M(\alpha,q)+I_2)$ vanishes at $(0,q_0)$ for $q_0 := (\omega_x+\omega_y)/(\omega_x-\omega_y) > 1$ with strictly nonzero derivative $\partial_q\Phi(0,q_0) = -\frac{\pi^2(\omega_x^2-\omega_y^2)}{2\omega_x\omega_y} < 0$. By the real-analytic Implicit Function Theorem, there exists $\alpha_0\in(0,1)$ and a real-analytic branch $q(\alpha) = q_0 + O(\alpha)$ on $(-\alpha_0,\alpha_0)$ with $\Phi(\alpha,q(\alpha)) = 0$. For every $\alpha\in(0,\alpha_0)$, $\det(M(\alpha,q(\alpha))+I_2) = 0$ yields a real eigenvector $\mvec(0)\in\R^2\setminus\{\mathbf{0}\}$ satisfying $M(\alpha,q(\alpha))\mvec(0) = -\mvec(0)$, and hence an exact, smooth, spatially constant, nontrivial $T_p$-antiperiodic ($\mu=-1$) solution of~\eqref{eq:suhl_pde} with $\gamma_0\|h_p\|_\infty/(\alpha_{\min}\omega_p) = q(\alpha) \to (\omega_x+\omega_y)/(\omega_x-\omega_y)$ as $\alpha\to 0^+$; letting $\omega_y/\omega_x \to 0^+$ drives $q_0 \to 1^+$, proving unconditional sharpness of~\eqref{eq:t4_ellfree}. 
+
+Separately, setting $\tau = 2T_p$ and $\langle\!\langle u,v\rangle\!\rangle := \frac{1}{\tau}\int_0^\tau\int_\Omega u\cdot v\dd x\dd t$, dotting~\eqref{eq:suhl_pde} with $\partial_t\mvec$ and integrating by parts in $t$ yields the total energy balance
+\begin{equation}
+\langle\!\langle\alpha c_g\partial_t\mvec,\partial_t\mvec\rangle\!\rangle = \frac{1}{2}\gamma_0\langle\!\langle(\partial_t h_p)c_g\mvec,\mvec\rangle\!\rangle = -\frac{1}{2}\gamma_0\omega_p\langle\!\langle h_p(\xvec)\sin(\omega_p t)c_g\mvec,\mvec\rangle\!\rangle,
+\label{eq:t4_balance}
+\end{equation}
+which on its own (via Parseval~\cite{folland1999} with $a_n := |n+\frac{1}{2}|\|c_g^{1/2}\mathbf{c}_n\|_{L^2}$) gives the weaker conservative Jacobi estimate $\|h_p\|_\infty \ge \frac{2}{C_{\mathrm{ell}}}\frac{\alpha_{\min}\omega_p}{\gamma_0} > 0.90804\,\frac{\alpha_{\min}\omega_p}{\gamma_0}$, while serving as the input to Step~4.
+
+\emph{Step 4 (Angular-momentum identity and Parts 3--4):} Dotting~\eqref{eq:suhl_pde} with $J\mvec$ yields the pointwise identity $\frac{1}{2}\frac{\dd}{\dd t}\int_\Omega c_g|\mvec|^2\dd x = -\langle J\mvec,\Hcal_{\mathrm{ell}}\mvec\rangle - \int_\Omega \alpha c_g(J\mvec)\cdot\partial_t\mvec\dd x$. For uniform $h_p(\xvec)\equiv h_p$, integrating~\eqref{eq:t4_balance} by parts back in $t$ and inserting this identity yields
+\[
+\langle\!\langle\alpha c_g\partial_t\mvec,\partial_t\mvec\rangle\!\rangle = \gamma_0 h_p\langle\!\langle\cos(\omega_p t)J\mvec,\Hcal_{\mathrm{ell}}\mvec\rangle\!\rangle + \gamma_0 h_p\langle\!\langle\cos(\omega_p t)\alpha c_g J\mvec,\partial_t\mvec\rangle\!\rangle.
+\]
+In the half-integer Fourier basis ($a_n := |n+\frac{1}{2}|\|c_g^{1/2}\mathbf{c}_n\|_{L^2}$, $0 < \sum a_n^2 < \infty$), the left-hand side is bounded below by $\alpha_{\min}\omega_p^2\sum a_n^2$ and the magnitude of the first right-hand term is bounded above by $\gamma_0 |h_p| \omega_{\mathrm{ell}} C_{\mathrm{ell}}\sum a_n^2$. For the second term, letting $z_n := \langle\alpha c_g J\mathbf{c}_n,\mathbf{c}_{n+1}\rangle$ and noting $\langle\alpha c_g J\mathbf{c}_{n+1},\mathbf{c}_n\rangle = -\bar{z}_n$, we obtain
+\[
+\langle\!\langle\cos(\omega_p t)\alpha c_g J\mvec,\partial_t\mvec\rangle\!\rangle = -\frac{1}{2}\sum_{n\in\Z}(\omega_{n+1}+\omega_n)\,\mathrm{Im}(z_n) = -\omega_p\sum_{n\in\Z}(n+1)\,\mathrm{Im}(z_n),
+\]
+in which the dominant $n=-1$ cross-term vanishes identically. Bounding $|z_n| \le \alpha_{\max} a_n a_{n+1}/(|n+\frac{1}{2}||n+\frac{3}{2}|)$ yields magnitude at most $\gamma_0 |h_p| \alpha_{\max}\omega_p C_{\mathrm{alp}}\sum a_n^2$. Combining this ellipticity branch with~\eqref{eq:t4_ellfree} proves~\eqref{eq:t4_full}--\eqref{eq:t4_iso}. 
+
+Under two-harmonic RWA projection $P_{\mathrm{RWA}}$ onto $n\in\{-1,0\}$, testing the projected LLG equation with $P_{\mathrm{RWA}}[\cos(\omega_p t)J\mvec_{\mathrm{RWA}}]$ still eliminates the pump term identically (since $FJ$ is real skew-symmetric, $\mathrm{Re}\langle J\mathbf{c}_0, F\mathbf{c}_0\rangle = 0$) as well as $\Hcal_{\mathrm{circ}}$ and the $n=-1$ damping cross-term, replacing $(C_{\mathrm{ell}}, C_{\mathrm{alp}})$ by $(2,0)$ (from $(|-\frac{1}{2}|\,|\frac{1}{2}|)^{-1} = 4$ and $|-1+1|=0$) while the $n=0$ mode balance retains the non-strict first branch $|h_p^{\mathrm{RWA}}| \ge \alpha_{\min}\omega_p/\gamma_0$. 
+
+Finally, for an arbitrary bounded $T_p$-periodic waveform $h_p(\xvec,t)$, integrating $\langle\!\langle\alpha c_g\partial_t\mvec,\partial_t\mvec\rangle\!\rangle = -\gamma_0\langle\!\langle h_p c_g\mvec,\partial_t\mvec\rangle\!\rangle$ and applying Cauchy--Schwarz with the Wirtinger inequality $\langle\!\langle c_g\partial_t\mvec,\partial_t\mvec\rangle\!\rangle \ge (\omega_p/2)^2\langle\!\langle c_g\mvec,\mvec\rangle\!\rangle$ on $T_p$-antiperiodic fields yields $\gamma_0\|h_p\|_\infty \ge \frac{1}{2}\alpha_{\min}\omega_p$.
+
+\emph{Step 5 (Certified rational $LDL^\top$ bounds for $C_{\mathrm{ell}}, C_{\mathrm{alp}}$):} The two infinite symmetric tridiagonal Jacobi operators $W_{\mathrm{ell}}, W_{\mathrm{alp}}$ on $\ell^2(\Z)$ have zero diagonal and exact rational superdiagonal entries $b_n^{\mathrm{ell}} = \frac{2}{|2n+1||2n+3|}$ and $b_n^{\mathrm{alp}} = \frac{2|n+1|}{|2n+1||2n+3|}$ (symmetric under $n \mapsto -2-n$ and strictly decreasing for $n \ge 0$). Partitioning $\Z$ into the finite $16$-index core $I = \{-8,\dots,7\}$ and the two tails $\Z\setminus I$ severs exactly two edges, $(-9,-8)$ and $(7,8)$, each of weight $b_7 = b_{-9}$. Compensating both severed edges via $2b_7|x y| \le b_7(x^2 + y^2)$ yields the exact Loewner upper bound $W \preceq W_{\mathrm{core}}^+ \oplus W_{\mathrm{tail}}^+$, where $W_{\mathrm{core}}^+ = A_8 + b_7(e_{-8}e_{-8}^T + e_7 e_7^T)$ adds $b_7$ to the two boundary diagonal entries of the core matrix $A_8$, and every row of $W_{\mathrm{tail}}^+$ has absolute row-sum bounded by $b_7 + b_8$ ($= 136/9690 < 0.01404$ for $W_{\mathrm{ell}}$ and $1148/9690 < 0.11848$ for $W_{\mathrm{alp}}$) by Gershgorin's disk theorem. 
+
+On $I$, exact rational-arithmetic $LDL^\top$ factorization (zero floating-point roundoff) verifies that all $16$ pivots of $U I - W_{\mathrm{core}}^+$ are strictly positive at $U_{\mathrm{ell}} = 2.20253079$ and $U_{\mathrm{alp}} = 0.72108479$ (both exceeding their respective tail bounds), proving $W \prec U I$ on $\ell^2(\Z)$, while Sylvester's Law of Inertia on the uncompensated core confirms at least one negative pivot of $L I - A_8$ at $L_{\mathrm{ell}} = 2.20253078$ and $L_{\mathrm{alp}} = 0.72108478$, establishing~\eqref{eq:jacobi_consts}.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:polaron}}
+\label{app:thm5}
+
+\begin{proof}
+\emph{Part 1:} On a free-traction waveguide cross-section $S$ at $k\neq 0$, any $\uvec\in H^1(S;\C^3)$ with zero axial Bloch strain satisfies $\varepsilon_{xx} = ik u_x = 0 \implies u_x = 0$, whence $\varepsilon_{xy} = \frac{1}{2}(\partial_y u_x + ik u_y) = 0$ and $\varepsilon_{xz} = \frac{1}{2}(\partial_z u_x + ik u_z) = 0$ force $u_y = u_z = 0$; combining this trivial kernel with Korn's second inequality~\cite{ciarlet1988} proves strict $H^1$-coercivity of $\Lcal_{\mathrm{el}}$. By Schur complement~\cite{bhatia2007}, $E_{\mathrm{tot}}$ is strictly coercive iff $\eta_{\mathrm{me}}<1$. Pointwise Cauchy--Schwarz gives $|\langle\mvec,\Ccal_{\mathrm{me}}\uvec\rangle| \le (\sup\omega_{\mathrm{me}}/\omega_{\mathrm{mag},\min})^{1/2}\langle\mvec,\Hcal_{\mathrm{mag}}\mvec\rangle^{1/2}\langle\uvec,\Lcal_{\mathrm{el}}\uvec\rangle^{1/2}$, proving~\eqref{eq:t5_stab}.
+
+\emph{Part 2:} Introducing the elastic momentum $\pvec := \omega\rho^{1/2}\uvec \in L^2(\Omega;\C^3)$ (bounded via $\rho \in L^\infty$) lifts the quadratic coupled system identically into the linear Hermitian pencil $\mathbb{H}_{\mathrm{tot}}\Xi = \omega\mathbb{G}_{\mathrm{tot}}\Xi$ on $V_m\times V_{\mathrm{el}}\times L^2(\Omega;\C^3)$:
+\[
+\mathbb{H}_{\mathrm{tot}} := \begin{pmatrix}\Hcal_{\mathrm{mag}} & \Ccal_{\mathrm{me}} & 0 \\ \Ccal_{\mathrm{me}}^* & \Lcal_{\mathrm{el}} & 0 \\ 0 & 0 & I\end{pmatrix}, \qquad \mathbb{G}_{\mathrm{tot}} := \begin{pmatrix}\Gcal_{\mathrm{mag}} & 0 & 0 \\ 0 & 0 & \rho^{1/2} \\ 0 & \rho^{1/2} & 0\end{pmatrix}.
+\]
+Under $\eta_{\mathrm{me}}<1$, $\mathbb{H}_{\mathrm{tot}}$ is strictly coercive, and $\mathbb{H}_{\mathrm{tot}}^{-1/2}\mathbb{G}_{\mathrm{tot}}\mathbb{H}_{\mathrm{tot}}^{-1/2}$ is compact self-adjoint blockwise because the $(3,3)$ momentum--momentum block of $\mathbb{G}_{\mathrm{tot}}$ vanishes identically, so every nonzero block of $\mathbb{H}_{\mathrm{tot}}^{-1/2}\mathbb{G}_{\mathrm{tot}}\mathbb{H}_{\mathrm{tot}}^{-1/2}$ factors through the compact embedding $V_m\times V_{\mathrm{el}}\hookrightarrow L^2\times L^2$. Leaving the $(3,3)$-block $I$ untouched yields the exact operator sandwich
+\[
+\diag\!\left((1-\eta_{\mathrm{me}})\Hcal_{\mathrm{mag}},\;(1-\eta_{\mathrm{me}})\Lcal_{\mathrm{el}},\;I\right) \preceq \mathbb{H}_{\mathrm{tot}} \preceq \diag\!\left((1+\eta_{\mathrm{me}})\Hcal_{\mathrm{mag}},\;(1+\eta_{\mathrm{me}})\Lcal_{\mathrm{el}},\;I\right).
+\]
+The decoupled outer pencils yield positive eigenvalues $(1\pm\eta_{\mathrm{me}})\omega_j^{\mathrm{mag}}$ and $\sqrt{1\pm\eta_{\mathrm{me}}}\,\omega_k^{\mathrm{ph}}$, so Courant--Fischer monotonicity gives~\eqref{eq:t5_enclosure}. At any bare crossing $\omega_j^{\mathrm{mag}}=\omega_k^{\mathrm{ph}}=\omega_0$ of multiplicity $d \ge 2$ occupying sorted bare indices $m,\dots,m+d-1$, since $1-\eta_{\mathrm{me}} \le \sqrt{1-\eta_{\mathrm{me}}}$ and $\sqrt{1+\eta_{\mathrm{me}}} \le 1+\eta_{\mathrm{me}}$ (strict for $\eta_{\mathrm{me}}>0$), strictly fewer than $m$ elements of the lower multiset lie below $(1-\eta_{\mathrm{me}})\omega_0$ (hence $\Omega_m \ge \Omega_m^{\min} \ge (1-\eta_{\mathrm{me}})\omega_0$), while at least $m+d-1$ elements of the upper multiset lie at or below $(1+\eta_{\mathrm{me}})\omega_0$ (hence $\Omega_{m+d-1} \le \Omega_{m+d-1}^{\max} \le (1+\eta_{\mathrm{me}})\omega_0$), proving~\eqref{eq:t5_gap} unconditionally.
+
+\emph{Part 3:} Let $Z(\omega,k) := \Hcal_{\mathrm{mag}}(k) - \omega\Gcal_{\mathrm{mag}} - i\omega\alpha c_g = \chi^{-1}$. The resolvent identity $\chi - \chi^\dagger = 2i\omega\chi^\dagger(\alpha c_g)\chi$ gives the equality in~\eqref{eq:t5_saw} and strict quadratic-form positivity $\langle\fvec, (\mathrm{Im}\,\chi)\fvec\rangle > 0$ for every $\fvec \neq \mathbf{0}$. Setting $\vvec := \chi\fvec_{\mathrm{me}}$ and taking the imaginary part of $\langle\vvec, Z\vvec\rangle = \langle\vvec,\fvec_{\mathrm{me}}\rangle$ gives $\omega\langle\vvec,\alpha c_g\vvec\rangle = -\mathrm{Im}\langle\vvec,\fvec_{\mathrm{me}}\rangle \le \langle\vvec,\alpha c_g\vvec\rangle^{1/2}\langle\fvec_{\mathrm{me}},(\alpha c_g)^{-1}\fvec_{\mathrm{me}}\rangle^{1/2}$, proving~\eqref{eq:t5_saw}. For Part~3(b), strict quadratic-form positivity of $\mathrm{Im}\,\chi$ excludes $\alpha_{\mathrm{SAW}}(-k)=0$ whenever $\alpha_{\min}>0$ and $\fvec_{\mathrm{me}}(-k)\neq\mathbf{0}$. 
+
+Under $\alpha = \varepsilon\tilde{\alpha}$ ($\varepsilon\to 0^+$) at $\omega_* = \omega_n(+k)$, let $E_\pm := \ker(\Hcal_{\mathrm{mag}}(\pm k) - \omega_*\Gcal_{\mathrm{mag}})$. On $E_+$, $D_+ := \omega_* P_{E_+}^\dagger(\tilde{\alpha}c_g)P_{E_+} \succ 0$ is finite-dimensional positive definite, so $\chi(\omega_*,+k)\fvec_{\mathrm{me}}(+k) = i\varepsilon^{-1}D_+^{-1}P_{E_+}\fvec_{\mathrm{me}}(+k) + O(1)$, giving $\alpha_{\mathrm{SAW}}(+k) = \Theta(\varepsilon^{-1})$ since $P_{E_+}\fvec_{\mathrm{me}}(+k)\neq\mathbf{0}$. At $-k$, the identical resolvent decomposition yields $\alpha_{\mathrm{SAW}}(-k) = \Theta(\varepsilon^{-1})$ if $P_{E_-}\fvec_{\mathrm{me}}(-k)\neq\mathbf{0}$, and $\alpha_{\mathrm{SAW}}(-k) = \Theta(\varepsilon)$ if and only if $P_{E_-}\fvec_{\mathrm{me}}(-k)=\mathbf{0}$ (i.e.,~\eqref{eq:t5_iso_cond}), giving $\alpha_{\mathrm{SAW}}(+k)/\alpha_{\mathrm{SAW}}(-k) = \Theta(\varepsilon^{-2})$ iff~\eqref{eq:t5_iso_cond} holds and $\Theta(1)$ otherwise.
+\end{proof}
+
+\begin{thebibliography}{99}
+\small
+
+\bibitem{damoneshbach1961}
+R.~W. Damon and J.~R. Eshbach.
+\newblock Magnetostatic modes of a ferromagnet slab.
+\newblock {\em Journal of Physics and Chemistry of Solids}, 19(3--4):308--320,
+  1961.
+\newblock \href{https://doi.org/10.1016/0022-3697(61)90041-5}{\nolinkurl{doi:10.1016/0022-3697(61)90041-5}}.
+
+\bibitem{xiao2010}
+Jiang Xiao, Gerrit E.~W. Bauer, Ken-ichi Uchida, Eiji Saitoh, and Sadamichi
+  Maekawa.
+\newblock Theory of magnon-driven spin {Seebeck} effect.
+\newblock {\em Physical Review B}, 81:214418, 2010.
+\newblock \href{https://doi.org/10.1103/PhysRevB.81.214418}{\nolinkurl{doi:10.1103/PhysRevB.81.214418}}.
+
+\bibitem{cornelissen2015}
+L.~J. Cornelissen, J.~Liu, R.~A. Duine, J.~{Ben Youssef}, and B.~J. van Wees.
+\newblock Long-distance transport of magnon spin information in a magnetic
+  insulator at room temperature.
+\newblock {\em Nature Physics}, 11:1022--1026, 2015.
+\newblock \href{https://doi.org/10.1038/nphys3465}{\nolinkurl{doi:10.1038/nphys3465}}.
+
+\bibitem{bracher2017}
+T.~Br{\"a}cher, P.~Pirro, and B.~Hillebrands.
+\newblock Parallel pumping for magnon spintronics: Amplification and
+  manipulation of magnon spin currents on the micron-scale.
+\newblock {\em Physics Reports}, 699:1--34, 2017.
+\newblock \href{https://doi.org/10.1016/j.physrep.2017.07.003}{\nolinkurl{doi:10.1016/j.physrep.2017.07.003}}.
+
+\bibitem{lebrun2018}
+R.~Lebrun, A.~Ross, S.~A. Bender, A.~Qaiumzadeh, L.~Baldrati, J.~Cramer,
+  A.~Brataas, R.~A. Duine, and M.~Kl{\"a}ui.
+\newblock Tunable long-distance spin transport in a crystalline
+  antiferromagnetic iron oxide.
+\newblock {\em Nature}, 561:222--225, 2018.
+\newblock \href{https://doi.org/10.1038/s41586-018-0490-7}{\nolinkurl{doi:10.1038/s41586-018-0490-7}}.
+
+\bibitem{smejkal2023}
+Libor {\v{S}}mejkal, Alberto Marmodoro, Kyo-Hoon Ahn, Rafael
+  Gonz{\'a}lez-Hern{\'a}ndez, Ilja Turek, Sergiy Mankovsky, Hubert Ebert,
+  Sunil~W. D'Souza, Ond{\v{r}}ej {\v{S}}ipr, Jairo Sinova, and Tom{\'a}{\v{s}}
+  Jungwirth.
+\newblock Chiral magnons in altermagnetic {$\mathrm{RuO}_2$}.
+\newblock {\em Physical Review Letters}, 131:256703, 2023.
+\newblock \href{https://doi.org/10.1103/PhysRevLett.131.256703}{\nolinkurl{doi:10.1103/PhysRevLett.131.256703}}.
+
+\bibitem{di2015}
+Kai Di, Vanessa~Li Zhang, Hock~Siah Lim, Ser~Choon Ng, Meng~Hau Kuok, Jiawei
+  Yu, Jungbum Yoon, Xuepeng Qiu, and Hyunsoo Yang.
+\newblock Direct observation of the {Dzyaloshinskii--Moriya} interaction in a
+  {Pt/Co/Ni} film.
+\newblock {\em Physical Review Letters}, 114:047201, 2015.
+\newblock \href{https://doi.org/10.1103/PhysRevLett.114.047201}{\nolinkurl{doi:10.1103/PhysRevLett.114.047201}}.
+
+\bibitem{nembach2015}
+Hans~T. Nembach, Justin~M. Shaw, Mathias Weiler, Emilie Ju{\'e}, and Thomas~J.
+  Silva.
+\newblock Linear relation between {Heisenberg} exchange and interfacial
+  {Dzyaloshinskii--Moriya} interaction in metal films.
+\newblock {\em Nature Physics}, 11:825--829, 2015.
+\newblock \href{https://doi.org/10.1038/nphys3418}{\nolinkurl{doi:10.1038/nphys3418}}.
+
+\bibitem{tacchi2017}
+S.~Tacchi, R.~E. Troncoso, M.~Ahlberg, G.~Gubbiotti, M.~Madami, J.~{\AA}kerman,
+  and P.~Landeros.
+\newblock Interfacial {Dzyaloshinskii--Moriya} interaction in {Pt/CoFeB} films:
+  Effect of the heavy-metal thickness.
+\newblock {\em Physical Review Letters}, 118:147201, 2017.
+\newblock \href{https://doi.org/10.1103/PhysRevLett.118.147201}{\nolinkurl{doi:10.1103/PhysRevLett.118.147201}}.
+
+\bibitem{kehlberger2015}
+Andreas Kehlberger, Ulrike Ritzmann, Denise Hinzke, Er-Jia Guo, Joel Cramer,
+  Gerhard Jakob, Mehmet~C. Onbasli, Dong~Hun Kim, Caroline~A. Ross, Matthias~B.
+  Jungfleisch, Burkard Hillebrands, Ulrich Nowak, and Mathias Kl{\"a}ui.
+\newblock Length scale of the spin {Seebeck} effect.
+\newblock {\em Physical Review Letters}, 115:096602, 2015.
+\newblock \href{https://doi.org/10.1103/PhysRevLett.115.096602}{\nolinkurl{doi:10.1103/PhysRevLett.115.096602}}.
+
+\bibitem{guo2016}
+Er-Jia Guo, Joel Cramer, Andreas Kehlberger, Ciaran~A. Ferguson, Donald~A.
+  MacLaren, Gerhard Jakob, and Mathias Kl{\"a}ui.
+\newblock Influence of thickness and interface on the low-temperature
+  enhancement of the spin {Seebeck} effect in {YIG} films.
+\newblock {\em Physical Review X}, 6:031012, 2016.
+\newblock \href{https://doi.org/10.1103/PhysRevX.6.031012}{\nolinkurl{doi:10.1103/PhysRevX.6.031012}}.
+
+\bibitem{liu2024}
+Zheyuan Liu, Makoto Ozeki, Shinichiro Asai, Shinichi Itoh, and Takatsugu
+  Masuda.
+\newblock Chiral split magnon in altermagnetic {MnTe}.
+\newblock {\em Physical Review Letters}, 133:156702, 2024.
+\newblock \href{https://doi.org/10.1103/PhysRevLett.133.156702}{\nolinkurl{doi:10.1103/PhysRevLett.133.156702}}.
+
+\bibitem{demokritov2006}
+S.~O. Demokritov, V.~E. Demidov, O.~Dzyapko, G.~A. Melkov, A.~A. Serga,
+  B.~Hillebrands, and A.~N. Slavin.
+\newblock {Bose--Einstein} condensation of quasi-equilibrium magnons at room
+  temperature under pumping.
+\newblock {\em Nature}, 443:430--433, 2006.
+\newblock \href{https://doi.org/10.1038/nature05117}{\nolinkurl{doi:10.1038/nature05117}}.
+
+\bibitem{weiler2011}
+M.~Weiler, L.~Dreher, C.~Heeg, H.~Huebl, R.~Gross, M.~S. Brandt, and S.~T.~B.
+  Goennenwein.
+\newblock Elastically driven ferromagnetic resonance in nickel thin films.
+\newblock {\em Physical Review Letters}, 106:117601, 2011.
+\newblock \href{https://doi.org/10.1103/PhysRevLett.106.117601}{\nolinkurl{doi:10.1103/PhysRevLett.106.117601}}.
+
+\bibitem{kikkawa2016}
+Takashi Kikkawa, Ka~Shen, Benedetta Flebus, Rembert~A. Duine, Ken-ichi Uchida,
+  Zhiyong Qiu, Gerrit E.~W. Bauer, and Eiji Saitoh.
+\newblock Magnon polarons in the spin {Seebeck} effect.
+\newblock {\em Physical Review Letters}, 117:207203, 2016.
+\newblock \href{https://doi.org/10.1103/PhysRevLett.117.207203}{\nolinkurl{doi:10.1103/PhysRevLett.117.207203}}.
+
+\bibitem{sasaki2017}
+R.~Sasaki, Y.~Nii, Y.~Iguchi, and Y.~Onose.
+\newblock Nonreciprocal propagation of surface acoustic wave in {Ni/LiNbO$_3$}.
+\newblock {\em Physical Review B}, 95:020407, 2017.
+\newblock \href{https://doi.org/10.1103/PhysRevB.95.020407}{\nolinkurl{doi:10.1103/PhysRevB.95.020407}}.
+
+\bibitem{kuss2020}
+M.~K{\"u}{\ss}, M.~Heigl, L.~Flacke, A.~H{\"o}rner, M.~Weiler, M.~Albrecht, and
+  A.~Wixforth.
+\newblock Nonreciprocal {Dzyaloshinskii--Moriya} magnetoacoustic waves.
+\newblock {\em Physical Review Letters}, 125:217203, 2020.
+\newblock \href{https://doi.org/10.1103/PhysRevLett.125.217203}{\nolinkurl{doi:10.1103/PhysRevLett.125.217203}}.
+
+\bibitem{shah2020}
+P.~J. Shah, D.~A. Bas, I.~Lisenkov, A.~Matyushov, N.~X. Sun, and M.~R. Page.
+\newblock Giant nonreciprocity of surface acoustic waves enabled by the
+  magnetoelastic interaction.
+\newblock {\em Science Advances}, 6:eabc5648, 2020.
+\newblock \href{https://doi.org/10.1126/sciadv.abc5648}{\nolinkurl{doi:10.1126/sciadv.abc5648}}.
+
+\bibitem{xu2020}
+Mingran Xu, Kei Yamamoto, Jorge Puebla, Korbinian Baumgaertl, Bivas Rana,
+  Katsuya Miura, Hiromasa Takahashi, Dirk Grundler, Sadamichi Maekawa, and
+  Yoshichika Otani.
+\newblock Nonreciprocal surface acoustic wave propagation via magneto-rotation
+  coupling.
+\newblock {\em Science Advances}, 6:eabb1724, 2020.
+\newblock \href{https://doi.org/10.1126/sciadv.abb1724}{\nolinkurl{doi:10.1126/sciadv.abb1724}}.
+
+\bibitem{moon2013}
+Jung-Hwan Moon, Soo-Man Seo, Kyung-Jin Lee, Kyoung-Whan Kim, Jisu Ryu, Hyun-Woo
+  Lee, R.~D. McMichael, and M.~D. Stiles.
+\newblock Spin-wave propagation in the presence of interfacial
+  {Dzyaloshinskii--Moriya} interaction.
+\newblock {\em Physical Review B}, 88:184404, 2013.
+\newblock \href{https://doi.org/10.1103/PhysRevB.88.184404}{\nolinkurl{doi:10.1103/PhysRevB.88.184404}}.
+
+\bibitem{gladii2016}
+O.~Gladii, M.~Haidar, Y.~Henry, M.~Kostylev, and M.~Bailleul.
+\newblock Frequency nonreciprocity of surface spin wave in permalloy thin
+  films.
+\newblock {\em Physical Review B}, 93:054430, 2016.
+\newblock \href{https://doi.org/10.1103/PhysRevB.93.054430}{\nolinkurl{doi:10.1103/PhysRevB.93.054430}}.
+
+\bibitem{henry2016}
+Yves Henry, Olga Gladii, and Matthieu Bailleul.
+\newblock Propagating spin-wave normal modes: A dynamic matrix approach using
+  plane-wave demagnetizating tensors.
+\newblock {\em arXiv preprint \href{https://arxiv.org/abs/1611.06153}{arXiv:1611.06153}}, 2016.
+
+\bibitem{negrete2026}
+Claudia Negrete, Attila K{\'a}kay, and Jorge~A. Ot{\'a}lora.
+\newblock Exchange-dominated frequency shift of spin-wave nonreciprocal
+  dispersion relation in planar magnetic multilayers.
+\newblock {\em arXiv preprint \href{https://arxiv.org/abs/2601.20636}{arXiv:2601.20636}}, 2026.
+
+\bibitem{cornelissen2016}
+L.~J. Cornelissen, K.~J.~H. Peters, G.~E.~W. Bauer, R.~A. Duine, and B.~J. van
+  Wees.
+\newblock Magnon spin transport driven by the magnon chemical potential in a
+  magnetic insulator.
+\newblock {\em Physical Review B}, 94:014412, 2016.
+\newblock \href{https://doi.org/10.1103/PhysRevB.94.014412}{\nolinkurl{doi:10.1103/PhysRevB.94.014412}}.
+
+\bibitem{cahaya2014}
+Adam~B. Cahaya, Oleg~A. Tretiakov, and Gerrit E.~W. Bauer.
+\newblock Spin {Seebeck} power generators.
+\newblock {\em Applied Physics Letters}, 104:042402, 2014.
+\newblock \href{https://doi.org/10.1063/1.4863084}{\nolinkurl{doi:10.1063/1.4863084}}.
+
+\bibitem{kittel1951}
+C.~Kittel.
+\newblock Theory of antiferromagnetic resonance.
+\newblock {\em Physical Review}, 82:565, 1951.
+\newblock \href{https://doi.org/10.1103/PhysRev.82.565}{\nolinkurl{doi:10.1103/PhysRev.82.565}}.
+
+\bibitem{hutchings1972}
+M.~T. Hutchings and E.~J. Samuelsen.
+\newblock Measurement of spin-wave dispersion in {NiO} by inelastic neutron
+  scattering and its relation to magnetic properties.
+\newblock {\em Physical Review B}, 6:3447--3461, 1972.
+\newblock \href{https://doi.org/10.1103/PhysRevB.6.3447}{\nolinkurl{doi:10.1103/PhysRevB.6.3447}}.
+
+\bibitem{kampfrath2011}
+Tobias Kampfrath, Alexander Sell, Gregor Klatt, Alexej Pashkin, Sebastian
+  M{\"a}hrlein, Thomas Dekorsy, Martin Wolf, Manfred Fiebig, Alfred
+  Leitenstorfer, and Rupert Huber.
+\newblock Coherent terahertz control of antiferromagnetic spin waves.
+\newblock {\em Nature Photonics}, 5:31--34, 2011.
+\newblock \href{https://doi.org/10.1038/nphoton.2010.259}{\nolinkurl{doi:10.1038/nphoton.2010.259}}.
+
+\bibitem{lein2019}
+Max Lein and Koji Sato.
+\newblock {Krein--Schr{\"o}dinger} formalism of bosonic {Bogoliubov--de Gennes}
+  and certain classical systems and their topological classification.
+\newblock {\em Physical Review B}, 100:075414, 2019.
+\newblock \href{https://doi.org/10.1103/PhysRevB.100.075414}{\nolinkurl{doi:10.1103/PhysRevB.100.075414}}.
+
+\bibitem{suhl1957}
+H.~Suhl.
+\newblock The theory of ferromagnetic resonance at high signal powers.
+\newblock {\em Journal of Physics and Chemistry of Solids}, 1(4):209--227,
+  1957.
+\newblock \href{https://doi.org/10.1016/0022-3697(57)90010-0}{\nolinkurl{doi:10.1016/0022-3697(57)90010-0}}.
+
+\bibitem{schlomann1960}
+E.~Schl{\"o}mann, J.~J. Green, and U.~Milano.
+\newblock Recent developments in ferromagnetic resonance at high power levels.
+\newblock {\em Journal of Applied Physics}, 31:S386--S395, 1960.
+\newblock \href{https://doi.org/10.1063/1.1984759}{\nolinkurl{doi:10.1063/1.1984759}}.
+
+\bibitem{daquino2026}
+Massimiliano d'Aquino, Salvatore Perna, Hugo Merbouche, and Gr{\'e}goire
+  de~Loubens.
+\newblock Nonlinear interaction theory for parametrically-excited spin-wave
+  modes in confined micromagnetic systems.
+\newblock {\em arXiv preprint \href{https://arxiv.org/abs/2601.07798v1}{arXiv:2601.07798v1}}, 2026.
+
+\bibitem{kittel1958}
+C.~Kittel.
+\newblock Interaction of spin waves and ultrasonic waves in ferromagnetic
+  crystals.
+\newblock {\em Physical Review}, 110:836--841, 1958.
+\newblock \href{https://doi.org/10.1103/PhysRev.110.836}{\nolinkurl{doi:10.1103/PhysRev.110.836}}.
+
+\bibitem{kamra2014}
+Akashdeep Kamra and Gerrit E.~W. Bauer.
+\newblock Actuation, propagation, and detection of transverse magnetoelastic
+  waves in ferromagnets.
+\newblock {\em Solid State Communications}, 198:35--39, 2014.
+\newblock \href{https://doi.org/10.1016/j.ssc.2013.10.007}{\nolinkurl{doi:10.1016/j.ssc.2013.10.007}}.
+
+\bibitem{li1994}
+Ren-Cang Li.
+\newblock On eigenvalue variations of {Rayleigh} quotient matrix pencils of a
+  definite pencil.
+\newblock {\em Linear Algebra and its Applications}, 208--209:471--483, 1994.
+\newblock \href{https://doi.org/10.1016/0024-3795(94)90457-X}{\nolinkurl{doi:10.1016/0024-3795(94)90457-X}}.
+
+\bibitem{nakic2020}
+Ivica Naki{\'c} and Kre{\v{s}}imir Veseli{\'c}.
+\newblock Perturbation of eigenvalues of the {Klein--Gordon} operators.
+\newblock {\em Revista Matem{\'a}tica Complutense}, 33:557--581, 2020.
+\newblock \href{https://doi.org/10.1007/s13163-019-00321-2}{\nolinkurl{doi:10.1007/s13163-019-00321-2}}.
+
+\bibitem{folland1999}
+Gerald~B. Folland.
+\newblock {\em Real Analysis: Modern Techniques and Their Applications}.
+\newblock Wiley, New York, 2nd edition, 1999.
+
+\bibitem{kato1976}
+Tosio Kato.
+\newblock {\em Perturbation Theory for Linear Operators}.
+\newblock Springer, Berlin, 2nd edition, 1976.
+
+\bibitem{reedsimon1978}
+Michael Reed and Barry Simon.
+\newblock {\em Methods of Modern Mathematical Physics, Vol.~IV: Analysis of
+  Operators}.
+\newblock Academic Press, New York, 1978.
+
+\bibitem{ciarlet1988}
+Philippe~G. Ciarlet.
+\newblock {\em Mathematical Elasticity, Vol.~I: Three-Dimensional Elasticity}.
+\newblock North-Holland, Amsterdam, 1988.
+
+\bibitem{rohart2013}
+Stanislas Rohart and Andr{\'e} Thiaville.
+\newblock Skyrmion confinement in ultrathin film nanostructures in the presence
+  of {Dzyaloshinskii--Moriya} interaction.
+\newblock {\em Physical Review B}, 88:184422, 2013.
+\newblock \href{https://doi.org/10.1103/PhysRevB.88.184422}{\nolinkurl{doi:10.1103/PhysRevB.88.184422}}.
+
+\bibitem{low1964}
+G.~G. Low, A.~Okazaki, R.~W.~H. Stevenson, and K.~C. Turberfield.
+\newblock A measurement of spin-wave dispersion in {$\mathrm{MnF}_2$} at
+  {$4.2^\circ\mathrm{K}$}.
+\newblock {\em Journal of Applied Physics}, 35:998--999, 1964.
+\newblock \href{https://doi.org/10.1063/1.1713575}{\nolinkurl{doi:10.1063/1.1713575}}.
+
+\bibitem{faure2025}
+Quentin Faure, Dalila Bounoua, Victor Bal{\'e}dent, Arsen Gukasov, V.~Ovidiu
+  Garlea, Afonso Ribeiro, Jeffrey~G. Rau, Sylvain Petit, and Paul McClarty.
+\newblock Altermagnetism revealed by polarized neutrons in {$\mathrm{MnF}_2$}.
+\newblock {\em arXiv preprint \href{https://arxiv.org/abs/2509.07087}{arXiv:2509.07087}}, 2025.
+
+\bibitem{hoyer2025}
+Rhea Hoyer, P.~Peter Stavropoulos, Aleksandar Razpopov, Roser Valent{\'i},
+  Libor {\v{S}}mejkal, and Alexander Mook.
+\newblock Altermagnetic splitting of magnons in hematite
+  {$\alpha\text{-Fe}_2\text{O}_3$}.
+\newblock {\em Physical Review B}, 112:064425, 2025.
+\newblock \href{https://doi.org/10.1103/fgc1-5blp}{\nolinkurl{doi:10.1103/fgc1-5blp}}.
+
+\bibitem{flebus2017}
+Benedetta Flebus, Ka~Shen, Takashi Kikkawa, Ken-ichi Uchida, Zhiyong Qiu, Eiji
+  Saitoh, Rembert~A. Duine, and Gerrit E.~W. Bauer.
+\newblock Magnon-polaron transport in magnetic insulators.
+\newblock {\em Physical Review B}, 95:144420, 2017.
+\newblock \href{https://doi.org/10.1103/PhysRevB.95.144420}{\nolinkurl{doi:10.1103/PhysRevB.95.144420}}.
+
+\bibitem{evans2010}
+Lawrence~C. Evans.
+\newblock {\em Partial Differential Equations}, volume~19 of {\em Graduate
+  Studies in Mathematics}.
+\newblock American Mathematical Society, Providence, RI, 2nd edition, 2010.
+
+\bibitem{mclean2000}
+William McLean.
+\newblock {\em Strongly Elliptic Systems and Boundary Integral Equations}.
+\newblock Cambridge University Press, Cambridge, 2000.
+
+\bibitem{bhatia1997}
+Rajendra Bhatia.
+\newblock {\em Matrix Analysis}, volume 169 of {\em Graduate Texts in
+  Mathematics}.
+\newblock Springer, New York, 1997.
+
+\bibitem{bhatia2007}
+Rajendra Bhatia.
+\newblock {\em Positive Definite Matrices}.
+\newblock Princeton University Press, Princeton, NJ, 2007.
+
+\end{thebibliography}
+
+\end{document}
